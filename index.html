@@ -545,13 +545,35 @@
     50%       { transform: translateY(-12px); }
   }
 
+  @keyframes dnaTwist {
+    0%, 100% { transform: rotate(0deg); }
+    50%       { transform: rotate(3deg); }
+  }
+
+  @keyframes rungSway {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(1px); }
+    50%       { transform: translateX(0); }
+    75%       { transform: translateX(-1px); }
+  }
+
   @keyframes pulse {
     0%, 100% { opacity: 0.4; }
     50%       { opacity: 1; }
   }
 
-  .dna-animate { animation: dnaFloat 6s ease-in-out infinite; }
-  .pulse-dot    { animation: pulse 2s ease-in-out infinite; }
+  .dna-animate {
+    transform-origin: 150px 210px;
+    animation: dnaFloat 6s ease-in-out infinite, dnaTwist 9s ease-in-out infinite;
+  }
+  .dna-rung {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rungSway 7.5s ease-in-out infinite;
+  }
+  .pulse-dot {
+    animation: pulse 2.8s ease-in-out infinite;
+  }
 
   /* Scroll reveal */
   .reveal {
@@ -652,54 +674,41 @@
       <div class="photo-accent-box"></div>
       <div class="photo-frame">
         <!-- SVG portrait illustration -->
-        <svg width="280" height="340" viewBox="0 0 280 340" xmlns="http://www.w3.org/2000/svg">
+        <!-- <svg width="280" height="340" viewBox="0 0 280 340" xmlns="http://www.w3.org/2000/svg">
           <rect width="280" height="340" fill="#04261b"/>
-          <!-- Lab coat body -->
           <rect x="60" y="200" width="160" height="160" rx="4" fill="#0a4a32"/>
           <rect x="70" y="200" width="60" height="140" fill="#0d5538"/>
           <rect x="150" y="200" width="60" height="140" fill="#0d5538"/>
-          <!-- Collar -->
           <polygon points="100,200 140,240 180,200 160,200 140,220 120,200" fill="#0a4a32"/>
-          <!-- Pocket -->
           <rect x="80" y="230" width="36" height="28" rx="2" fill="#073d2a" stroke="#1fbd82" stroke-width="0.5"/>
-          <!-- Pen in pocket -->
           <line x1="90" y1="230" x2="88" y2="250" stroke="#5de0a8" stroke-width="2" stroke-linecap="round"/>
           <line x1="97" y1="230" x2="96" y2="252" stroke="#b8f0d8" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- Neck -->
           <rect x="118" y="170" width="44" height="40" rx="6" fill="#1D9E75"/>
-          <!-- Head -->
           <ellipse cx="140" cy="148" rx="46" ry="52" fill="#1D9E75"/>
-          <!-- Hair -->
           <ellipse cx="140" cy="104" rx="46" ry="22" fill="#04261b"/>
           <path d="M94 120 Q96 96 140 96 Q184 96 186 120 Q184 100 140 98 Q96 100 94 120Z" fill="#04261b"/>
-          <!-- Eyes -->
           <ellipse cx="124" cy="148" rx="7" ry="7.5" fill="#04261b"/>
           <ellipse cx="156" cy="148" rx="7" ry="7.5" fill="#04261b"/>
           <circle cx="126" cy="146" r="2.5" fill="#fff"/>
           <circle cx="158" cy="146" r="2.5" fill="#fff"/>
           <circle cx="127" cy="145" r="1" fill="#1fbd82"/>
           <circle cx="159" cy="145" r="1" fill="#1fbd82"/>
-          <!-- Eyebrows -->
           <path d="M116 137 Q124 133 132 137" stroke="#04261b" stroke-width="2" fill="none" stroke-linecap="round"/>
           <path d="M148 137 Q156 133 164 137" stroke="#04261b" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <!-- Nose -->
           <path d="M137 155 Q133 165 140 168 Q147 165 143 155" stroke="#0F6E56" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <!-- Smile -->
           <path d="M128 178 Q140 188 152 178" stroke="#04261b" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <!-- Ears -->
           <ellipse cx="93" cy="150" rx="7" ry="10" fill="#1D9E75"/>
           <ellipse cx="187" cy="150" rx="7" ry="10" fill="#1D9E75"/>
-          <!-- Glasses -->
           <rect x="111" y="141" width="22" height="16" rx="4" fill="none" stroke="#5de0a8" stroke-width="1.5"/>
           <rect x="147" y="141" width="22" height="16" rx="4" fill="none" stroke="#5de0a8" stroke-width="1.5"/>
           <line x1="133" y1="149" x2="147" y2="149" stroke="#5de0a8" stroke-width="1.5"/>
           <line x1="93" y1="149" x2="111" y2="149" stroke="#5de0a8" stroke-width="1.2"/>
           <line x1="169" y1="149" x2="186" y2="149" stroke="#5de0a8" stroke-width="1.2"/>
-          <!-- Name plate at bottom -->
           <rect x="0" y="290" width="280" height="50" fill="rgba(4,52,44,0.9)"/>
           <text x="140" y="312" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="10" fill="#5de0a8" letter-spacing="2">PAMARTHI JAYAKRISHNA</text>
           <text x="140" y="328" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="8" fill="#7ab89a" letter-spacing="1.5">PhD RESEARCHER</text>
-        </svg>
+        </svg> -->
+        <img src="./profile2.jpeg" width="280px">
       </div>
       <!-- Decorative dots -->
       <div class="photo-dot pulse-dot" style="bottom: 20px; left: 10px;"></div>
@@ -824,12 +833,12 @@
         </defs>
         <ellipse cx="150" cy="210" rx="130" ry="170" fill="url(#cellglow)" stroke="#1fbd82" stroke-width="0.5" stroke-dasharray="4 6"/>
         <!-- DNA double helix -->
-        <g stroke="#1fbd82" stroke-width="1.5" fill="none" opacity="0.9">
-          <path d="M110 20 Q145 55 110 100 Q75 145 110 190 Q145 235 110 280 Q75 325 110 370 Q145 415 110 420"/>
-          <path d="M190 20 Q155 55 190 100 Q225 145 190 190 Q155 235 190 280 Q225 325 190 370 Q155 415 190 420"/>
-        </g>
-        <!-- Rungs with color coding (A-T red, G-C teal) -->
-        <g stroke-width="1.5" stroke-linecap="round" opacity="0.9">
+        <g class="dna-animate">
+          <g stroke="#1fbd82" stroke-width="1.5" fill="none" opacity="0.9">
+            <path d="M110 20 Q145 55 110 100 Q75 145 110 190 Q145 235 110 280 Q75 325 110 370 Q145 415 110 420"/>
+            <path d="M190 20 Q155 55 190 100 Q225 145 190 190 Q155 235 190 280 Q225 325 190 370 Q155 415 190 420"/>
+          </g>
+          <g class="dna-rung" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
           <line x1="110" y1="20"  x2="190" y2="20"  stroke="#5de0a8"/>
           <line x1="103" y1="38"  x2="197" y2="38"  stroke="#e07a5f"/>
           <line x1="98"  y1="60"  x2="202" y2="60"  stroke="#5de0a8"/>
@@ -849,6 +858,11 @@
           <line x1="98"  y1="354" x2="202" y2="354" stroke="#5de0a8"/>
           <line x1="103" y1="374" x2="197" y2="374" stroke="#5de0a8"/>
           <line x1="110" y1="394" x2="190" y2="394" stroke="#e07a5f"/>
+        </g>
+        <g class="pulse-dot" fill="#5de0a8" opacity="0.85">
+          <circle cx="110" cy="100" r="4"/>
+          <circle cx="190" cy="190" r="4"/>
+          <circle cx="110" cy="280" r="4"/>
         </g>
         <!-- Base labels -->
         <g font-family="'DM Sans',sans-serif" font-size="9" fill="#5de0a8" opacity="0.7" font-weight="500" letter-spacing="0.5">
@@ -905,24 +919,24 @@
   <h2 class="contact-title reveal">Let's Collaborate</h2>
   <p class="contact-sub reveal">Open to research collaborations, academic discussions, and scientific partnerships.</p>
   <div class="contact-pills reveal">
-    <a href="mailto:jayakrishna@university.edu" class="contact-pill">
+    <a href="mailto:pamarthijai@gmail.com" class="contact-pill">
       <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-      jayakrishna@university.edu
+      pamarthijai@gmail.com
     </a>
-    <a href="#" class="contact-pill">
+    <a href="https://in.linkedin.com/in/pamarthi-jayakrishna-8b02b114b" target="_blank" class="contact-pill">
       <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
       LinkedIn
     </a>
-    <a href="#" class="contact-pill">
+    <a href="https://scholar.google.com/citations?user=uDTAoDUAAAAJ&hl=en" target="_blank" class="contact-pill">
       <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-      ResearchGate
+      Google Scholar
     </a>
     <a href="#" class="contact-pill">
       <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
       Department of Molecular Biology
     </a>
   </div>
-  <a href="mailto:jayakrishna@university.edu" class="btn-primary reveal">Send a message</a>
+  <a href="mailto:pamarthijai@gmail.com" class="btn-primary reveal">Send a message</a>
 </section>
 
 <!-- FOOTER -->
