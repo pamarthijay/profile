@@ -1,960 +1,809 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pamarthi Jayakrishna — Molecular Biology PhD</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --deep: #021a12;
-    --dark: #04261b;
-    --mid: #0a4a32;
-    --accent: #1fbd82;
-    --soft: #5de0a8;
-    --pale: #b8f0d8;
-    --cream: #f4f9f6;
-    --white: #ffffff;
-    --text-on-dark: #c8ead8;
-    --text-muted: #7ab89a;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--deep);
-    color: var(--white);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 3rem;
-    background: rgba(2, 26, 18, 0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(31, 189, 130, 0.15);
-  }
-
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.25rem;
-    font-weight: 300;
-    letter-spacing: 0.08em;
-    color: var(--soft);
-  }
-
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a {
-    font-size: 0.8rem;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.25s;
-  }
-  .nav-links a:hover { color: var(--soft); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-canvas {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .hero-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8rem 4rem 4rem 5rem;
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.2s forwards;
-  }
-
-  .eyebrow-line {
-    width: 32px;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  .eyebrow-text {
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 400;
-  }
-
-  .hero-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3rem, 6vw, 5.5rem);
-    font-weight: 300;
-    line-height: 1.0;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.35s forwards;
-  }
-
-  .hero-name em {
-    font-style: italic;
-    color: var(--soft);
-  }
-
-  .hero-title {
-    font-size: 0.95rem;
-    font-weight: 300;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    margin-bottom: 2rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.5s forwards;
-  }
-
-  .hero-bio {
-    font-size: 0.95rem;
-    line-height: 1.8;
-    color: var(--text-on-dark);
-    max-width: 440px;
-    border-left: 2px solid var(--accent);
-    padding-left: 1.25rem;
-    margin-bottom: 2.5rem;
-    font-weight: 300;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.65s forwards;
-  }
-
-  .hero-ctas {
-    display: flex;
-    gap: 1rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.8s forwards;
-  }
-
-  .btn-primary {
-    padding: 0.75rem 1.75rem;
-    background: var(--accent);
-    color: var(--deep);
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: background 0.25s, transform 0.2s;
-  }
-  .btn-primary:hover { background: var(--soft); transform: translateY(-2px); }
-
-  .btn-outline {
-    padding: 0.75rem 1.75rem;
-    background: transparent;
-    color: var(--soft);
-    font-size: 0.8rem;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: 1px solid rgba(93, 224, 168, 0.4);
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: border-color 0.25s, color 0.25s, transform 0.2s;
-  }
-  .btn-outline:hover { border-color: var(--soft); color: var(--white); transform: translateY(-2px); }
-
-  /* ── HERO RIGHT: Photo + DNA ── */
-  .hero-right {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 2;
-    padding-top: 5rem;
-  }
-
-  .photo-composition {
-    position: relative;
-    width: 340px;
-    height: 400px;
-    opacity: 0;
-    animation: fadeIn 1.2s 0.4s forwards;
-  }
-
-  .photo-frame {
-    width: 280px;
-    height: 340px;
-    border: 1.5px solid rgba(31, 189, 130, 0.5);
-    position: absolute;
-    top: 0; left: 30px;
-    overflow: hidden;
-    background: var(--dark);
-  }
-
-  .photo-accent-box {
-    width: 200px;
-    height: 240px;
-    border: 1px solid rgba(31, 189, 130, 0.2);
-    position: absolute;
-    bottom: 0; right: 0;
-  }
-
-  .photo-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    position: absolute;
-  }
-
-  /* ── STATS BAR ── */
-  .stats-bar {
-    background: var(--dark);
-    border-top: 1px solid rgba(31, 189, 130, 0.15);
-    border-bottom: 1px solid rgba(31, 189, 130, 0.15);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .stat-item {
-    padding: 2rem;
-    text-align: center;
-    border-right: 1px solid rgba(31, 189, 130, 0.1);
-    position: relative;
-    overflow: hidden;
-    transition: background 0.3s;
-  }
-  .stat-item:last-child { border-right: none; }
-  .stat-item:hover { background: rgba(31, 189, 130, 0.05); }
-
-  .stat-number {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem;
-    font-weight: 300;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 0.4rem;
-  }
-
-  .stat-label {
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    font-weight: 400;
-  }
-
-  /* ── SECTIONS ── */
-  section {
-    padding: 5rem 5rem;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 3rem;
-  }
-
-  .section-number {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.85rem;
-    color: var(--accent);
-    font-style: italic;
-    min-width: 28px;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.2rem;
-    font-weight: 300;
-    letter-spacing: 0.02em;
-    color: var(--white);
-  }
-
-  .section-line {
-    flex: 1;
-    height: 1px;
-    background: rgba(31, 189, 130, 0.2);
-  }
-
-  /* ── EXPERTISE ── */
-  .expertise-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5px;
-    background: rgba(31, 189, 130, 0.1);
-  }
-
-  .exp-card {
-    background: var(--deep);
-    padding: 2.5rem 2rem;
-    transition: background 0.3s;
-    cursor: default;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .exp-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px;
-    height: 0;
-    background: var(--accent);
-    transition: height 0.4s ease;
-  }
-
-  .exp-card:hover { background: var(--dark); }
-  .exp-card:hover::before { height: 100%; }
-
-  .exp-icon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    display: block;
-  }
-
-  .exp-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    font-weight: 400;
-    color: var(--white);
-    margin-bottom: 0.75rem;
-  }
-
-  .exp-desc {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-    font-weight: 300;
-  }
-
-  /* ── TECHNIQUES ── */
-  .techniques-section { background: var(--dark); }
-
-  .techniques-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .tech-category { margin-bottom: 2rem; }
-
-  .tech-cat-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    font-weight: 500;
-  }
-
-  .tech-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .tech-tag {
-    padding: 0.4rem 0.9rem;
-    font-size: 0.8rem;
-    font-weight: 300;
-    color: var(--text-on-dark);
-    border: 1px solid rgba(31, 189, 130, 0.25);
-    letter-spacing: 0.04em;
-    transition: all 0.25s;
-    cursor: default;
-  }
-
-  .tech-tag:hover {
-    border-color: var(--accent);
-    color: var(--soft);
-    background: rgba(31, 189, 130, 0.06);
-  }
-
-  .tech-tag.highlight {
-    background: rgba(31, 189, 130, 0.1);
-    border-color: rgba(31, 189, 130, 0.5);
-    color: var(--soft);
-  }
-
-  /* DNA SVG decorative panel */
-  .dna-panel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.6;
-  }
-
-  /* ── RESEARCH APPROACH ── */
-  .approach-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-  }
-
-  .approach-card {
-    border: 1px solid rgba(31, 189, 130, 0.15);
-    padding: 2rem;
-    position: relative;
-    transition: border-color 0.3s, background 0.3s;
-  }
-
-  .approach-card:hover {
-    border-color: rgba(31, 189, 130, 0.4);
-    background: rgba(31, 189, 130, 0.04);
-  }
-
-  .approach-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 3.5rem;
-    font-weight: 300;
-    color: rgba(31, 189, 130, 0.15);
-    position: absolute;
-    top: 1rem; right: 1.5rem;
-    line-height: 1;
-  }
-
-  .approach-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-weight: 400;
-    color: var(--white);
-    margin-bottom: 0.75rem;
-  }
-
-  .approach-desc {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    line-height: 1.75;
-    font-weight: 300;
-  }
-
-  /* ── CONTACT ── */
-  .contact-section {
-    background: var(--mid);
-    text-align: center;
-    padding: 5rem;
-  }
-
-  .contact-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 3rem;
-    font-weight: 300;
-    margin-bottom: 1rem;
-    letter-spacing: 0.02em;
-  }
-
-  .contact-sub {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-bottom: 2.5rem;
-    font-weight: 300;
-  }
-
-  .contact-pills {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 3rem;
-  }
-
-  .contact-pill {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.65rem 1.25rem;
-    border: 1px solid rgba(31, 189, 130, 0.3);
-    font-size: 0.85rem;
-    color: var(--text-on-dark);
-    font-weight: 300;
-    letter-spacing: 0.04em;
-    transition: border-color 0.25s, color 0.25s;
-    cursor: pointer;
-    text-decoration: none;
-  }
-
-  .contact-pill:hover { border-color: var(--accent); color: var(--soft); }
-
-  .contact-pill svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--deep);
-    border-top: 1px solid rgba(31, 189, 130, 0.12);
-    padding: 1.5rem 5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    font-weight: 300;
-    color: var(--text-muted);
-  }
-
-  .footer-right {
-    font-size: 0.75rem;
-    color: rgba(122, 184, 154, 0.4);
-    letter-spacing: 0.1em;
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-
-  @keyframes dnaFloat {
-    0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(-12px); }
-  }
-
-  @keyframes dnaTwist {
-    0%, 100% { transform: rotate(0deg); }
-    50%       { transform: rotate(3deg); }
-  }
-
-  @keyframes rungSway {
-    0%, 100% { transform: translateX(0); }
-    25%       { transform: translateX(1px); }
-    50%       { transform: translateX(0); }
-    75%       { transform: translateX(-1px); }
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.4; }
-    50%       { opacity: 1; }
-  }
-
-  .dna-animate {
-    transform-origin: 150px 210px;
-    animation: dnaFloat 6s ease-in-out infinite, dnaTwist 9s ease-in-out infinite;
-  }
-  .dna-rung {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: rungSway 7.5s ease-in-out infinite;
-  }
-  .pulse-dot {
-    animation: pulse 2.8s ease-in-out infinite;
-  }
-
-  /* Scroll reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Pamarthi Jayakrishna — Molecular Biology & Diagnostics PhD Researcher</title>
+  <meta name="description"
+    content="Professional portfolio of Pamarthi Jayakrishna, a Molecular Biology PhD Candidate specializing in translational diagnostics, virology, biomarker analysis, and evidence synthesis in Andhra Pradesh, India.">
+  <meta name="keywords"
+    content="Pamarthi Jayakrishna, Molecular Biology, PhD Researcher, Virology, Molecular Diagnostics, Biomarker Analysis, Translational Research, Science Portfolio">
+
+  <!-- OpenGraph Card (Social Search Optimization) -->
+  <meta property="og:title" content="Pamarthi Jayakrishna — Molecular Biology & Diagnostics PhD Researcher">
+  <meta property="og:description"
+    content="Dedicated research scientist translating molecular biology discoveries into clinical diagnostic insights. Profile, lab techniques, publication hub, and academic timeline.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./profile2.jpeg">
+
+  <!-- Style Sheet Integration -->
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
+
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Pamarthi Jayakrishna</div>
-  <ul class="nav-links">
-    <li><a href="#expertise">Research</a></li>
-    <li><a href="#techniques">Techniques</a></li>
-    <li><a href="#approach">Approach</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <!-- Background animated DNA SVG -->
-  <svg class="hero-canvas" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#1fbd82" stop-opacity="0.12"/>
-        <stop offset="100%" stop-color="#1fbd82" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <ellipse cx="900" cy="400" rx="320" ry="320" fill="url(#glow)"/>
-    <g stroke="#1fbd82" stroke-width="0.8" fill="none" opacity="0.2" class="dna-animate">
-      <!-- Strand 1 -->
-      <path d="M750 50 Q820 120 750 200 Q680 280 750 360 Q820 440 750 520 Q680 600 750 680 Q820 760 750 840"/>
-      <!-- Strand 2 -->
-      <path d="M830 50 Q760 120 830 200 Q900 280 830 360 Q760 440 830 520 Q900 600 830 680 Q760 760 830 840"/>
-      <!-- Rungs -->
-      <line x1="750" y1="50"  x2="830" y2="50"  /><line x1="740" y1="70"  x2="840" y2="70"  />
-      <line x1="733" y1="95"  x2="847" y2="95"  /><line x1="730" y1="120" x2="850" y2="120" />
-      <line x1="733" y1="145" x2="847" y2="145" /><line x1="740" y1="168" x2="840" y2="168" />
-      <line x1="750" y1="190" x2="830" y2="190" /><line x1="760" y1="213" x2="820" y2="213" />
-      <line x1="767" y1="237" x2="813" y2="237" /><line x1="770" y1="260" x2="810" y2="260" />
-      <line x1="767" y1="283" x2="813" y2="283" /><line x1="760" y1="308" x2="820" y2="308" />
-      <line x1="750" y1="330" x2="830" y2="330" /><line x1="740" y1="352" x2="840" y2="352" />
-      <line x1="733" y1="375" x2="847" y2="375" /><line x1="730" y1="400" x2="850" y2="400" />
-      <line x1="733" y1="425" x2="847" y2="425" /><line x1="740" y1="448" x2="840" y2="448" />
-      <line x1="750" y1="470" x2="830" y2="470" /><line x1="760" y1="493" x2="820" y2="493" />
-      <line x1="767" y1="517" x2="813" y2="517" /><line x1="770" y1="540" x2="810" y2="540" />
-      <line x1="767" y1="563" x2="813" y2="563" /><line x1="760" y1="588" x2="820" y2="588" />
-      <line x1="750" y1="610" x2="830" y2="610" /><line x1="740" y1="632" x2="840" y2="632" />
-      <line x1="733" y1="655" x2="847" y2="655" /><line x1="730" y1="680" x2="850" y2="680" />
-      <line x1="733" y1="705" x2="847" y2="705" /><line x1="740" y1="728" x2="840" y2="728" />
-      <line x1="750" y1="750" x2="830" y2="750" /><line x1="760" y1="773" x2="820" y2="773" />
-      <line x1="767" y1="797" x2="813" y2="797" /><line x1="770" y1="820" x2="810" y2="820" />
-    </g>
-    <!-- Floating molecules -->
-    <g opacity="0.15" stroke="#5de0a8" stroke-width="0.8" fill="none">
-      <circle cx="120" cy="180" r="28"/><circle cx="120" cy="180" r="14"/><circle cx="120" cy="180" r="4" fill="#5de0a8" stroke="none"/>
-      <circle cx="160" cy="640" r="20"/><circle cx="160" cy="640" r="10"/><circle cx="160" cy="640" r="3" fill="#5de0a8" stroke="none"/>
-      <circle cx="1050" cy="150" r="22"/><circle cx="1050" cy="150" r="11"/><circle cx="1050" cy="150" r="3" fill="#5de0a8" stroke="none"/>
-      <circle cx="1080" cy="700" r="18"/><circle cx="1080" cy="700" r="9"/>
-    </g>
-    <!-- Grid dots -->
-    <g fill="#1fbd82" opacity="0.08">
-      <circle cx="200" cy="100" r="1.5"/><circle cx="240" cy="100" r="1.5"/><circle cx="280" cy="100" r="1.5"/>
-      <circle cx="200" cy="140" r="1.5"/><circle cx="240" cy="140" r="1.5"/><circle cx="280" cy="140" r="1.5"/>
-      <circle cx="200" cy="180" r="1.5"/><circle cx="240" cy="180" r="1.5"/><circle cx="280" cy="180" r="1.5"/>
-      <circle cx="900" cy="600" r="1.5"/><circle cx="940" cy="600" r="1.5"/><circle cx="980" cy="600" r="1.5"/>
-      <circle cx="900" cy="640" r="1.5"/><circle cx="940" cy="640" r="1.5"/><circle cx="980" cy="640" r="1.5"/>
-    </g>
-  </svg>
-
-  <div class="hero-left">
-    <div class="hero-eyebrow">
-      <span class="eyebrow-line"></span>
-      <span class="eyebrow-text">PhD Researcher · Molecular Biology</span>
-    </div>
-    <h1 class="hero-name">Pamarthi<br><em>Jayakrishna</em></h1>
-    <p class="hero-title">Translational &amp; Diagnostic Sciences — Andhra Pradesh, India</p>
-    <p class="hero-bio">
-      Dedicated research scientist with deep expertise in molecular diagnostics, virology, and cell biology — translating bench science into clinical insights through rigorous experimental design, biomarker analysis, and evidence synthesis.
-    </p>
-    <div class="hero-ctas">
-      <a href="#contact" class="btn-primary">Get in touch</a>
-      <a href="#expertise" class="btn-outline">View research</a>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="photo-composition">
-      <!-- Decorative frame boxes -->
-      <div class="photo-accent-box"></div>
-      <div class="photo-frame">
-        <!-- SVG portrait illustration -->
-        <!-- <svg width="280" height="340" viewBox="0 0 280 340" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="340" fill="#04261b"/>
-          <rect x="60" y="200" width="160" height="160" rx="4" fill="#0a4a32"/>
-          <rect x="70" y="200" width="60" height="140" fill="#0d5538"/>
-          <rect x="150" y="200" width="60" height="140" fill="#0d5538"/>
-          <polygon points="100,200 140,240 180,200 160,200 140,220 120,200" fill="#0a4a32"/>
-          <rect x="80" y="230" width="36" height="28" rx="2" fill="#073d2a" stroke="#1fbd82" stroke-width="0.5"/>
-          <line x1="90" y1="230" x2="88" y2="250" stroke="#5de0a8" stroke-width="2" stroke-linecap="round"/>
-          <line x1="97" y1="230" x2="96" y2="252" stroke="#b8f0d8" stroke-width="1.5" stroke-linecap="round"/>
-          <rect x="118" y="170" width="44" height="40" rx="6" fill="#1D9E75"/>
-          <ellipse cx="140" cy="148" rx="46" ry="52" fill="#1D9E75"/>
-          <ellipse cx="140" cy="104" rx="46" ry="22" fill="#04261b"/>
-          <path d="M94 120 Q96 96 140 96 Q184 96 186 120 Q184 100 140 98 Q96 100 94 120Z" fill="#04261b"/>
-          <ellipse cx="124" cy="148" rx="7" ry="7.5" fill="#04261b"/>
-          <ellipse cx="156" cy="148" rx="7" ry="7.5" fill="#04261b"/>
-          <circle cx="126" cy="146" r="2.5" fill="#fff"/>
-          <circle cx="158" cy="146" r="2.5" fill="#fff"/>
-          <circle cx="127" cy="145" r="1" fill="#1fbd82"/>
-          <circle cx="159" cy="145" r="1" fill="#1fbd82"/>
-          <path d="M116 137 Q124 133 132 137" stroke="#04261b" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M148 137 Q156 133 164 137" stroke="#04261b" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M137 155 Q133 165 140 168 Q147 165 143 155" stroke="#0F6E56" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M128 178 Q140 188 152 178" stroke="#04261b" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="93" cy="150" rx="7" ry="10" fill="#1D9E75"/>
-          <ellipse cx="187" cy="150" rx="7" ry="10" fill="#1D9E75"/>
-          <rect x="111" y="141" width="22" height="16" rx="4" fill="none" stroke="#5de0a8" stroke-width="1.5"/>
-          <rect x="147" y="141" width="22" height="16" rx="4" fill="none" stroke="#5de0a8" stroke-width="1.5"/>
-          <line x1="133" y1="149" x2="147" y2="149" stroke="#5de0a8" stroke-width="1.5"/>
-          <line x1="93" y1="149" x2="111" y2="149" stroke="#5de0a8" stroke-width="1.2"/>
-          <line x1="169" y1="149" x2="186" y2="149" stroke="#5de0a8" stroke-width="1.2"/>
-          <rect x="0" y="290" width="280" height="50" fill="rgba(4,52,44,0.9)"/>
-          <text x="140" y="312" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="10" fill="#5de0a8" letter-spacing="2">PAMARTHI JAYAKRISHNA</text>
-          <text x="140" y="328" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="8" fill="#7ab89a" letter-spacing="1.5">PhD RESEARCHER</text>
-        </svg> -->
-        <img src="./profile2.jpeg" width="280px">
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Pamarthi <span>Jayakrishna</span></a>
+      <div style="display: flex; align-items: center; gap: 2rem;">
+        <ul class="nav-links">
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#techniques">Techniques</a></li>
+          <li><a href="#timeline">Journey</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle visual theme" title="Toggle visual theme">
+          <!-- Sun Icon (Hidden by default in dark mode) -->
+          <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <!-- Moon Icon (Visible by default in dark mode) -->
+          <svg class="moon-icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
       </div>
-      <!-- Decorative dots -->
-      <div class="photo-dot pulse-dot" style="bottom: 20px; left: 10px;"></div>
-      <div class="photo-dot" style="top: 30px; right: 30px; background: rgba(31,189,130,0.3); width:12px; height:12px;"></div>
-      <div class="photo-dot" style="top: 60px; right: 15px; background: rgba(31,189,130,0.15); width:18px; height:18px; border-radius:0;"></div>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="stat-item reveal">
-    <div class="stat-number">PCR</div>
-    <div class="stat-label">Core technique</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-number">3+</div>
-    <div class="stat-label">Research domains</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-number">PhD</div>
-    <div class="stat-label">Molecular biology</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-number">∞</div>
-    <div class="stat-label">Curiosity for science</div>
-  </div>
-</div>
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
 
-<!-- EXPERTISE -->
-<section id="expertise">
-  <div class="section-header reveal">
-    <span class="section-number">01</span>
-    <h2 class="section-title">Research Expertise</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="expertise-grid">
-    <div class="exp-card reveal">
-      <span class="exp-icon">🧬</span>
-      <h3 class="exp-title">Molecular Diagnostics</h3>
-      <p class="exp-desc">Designing and validating molecular tools for accurate disease detection, using PCR-based platforms and nucleic acid analysis pipelines for clinical and research applications.</p>
-    </div>
-    <div class="exp-card reveal">
-      <span class="exp-icon">🦠</span>
-      <h3 class="exp-title">Virology</h3>
-      <p class="exp-desc">Investigating viral pathogenesis, host-pathogen interactions, and viral genome characterization to advance understanding of infectious disease mechanisms and outcomes.</p>
-    </div>
-    <div class="exp-card reveal">
-      <span class="exp-icon">🔬</span>
-      <h3 class="exp-title">Cell Biology</h3>
-      <p class="exp-desc">Studying cellular mechanisms, signaling pathways, and gene expression patterns to uncover molecular underpinnings of disease at the cellular level.</p>
-    </div>
-    <div class="exp-card reveal">
-      <span class="exp-icon">📊</span>
-      <h3 class="exp-title">Biomarker Analysis</h3>
-      <p class="exp-desc">Identifying, quantifying, and validating biomarkers for disease prognosis and therapeutic monitoring using integrative analytical approaches.</p>
-    </div>
-    <div class="exp-card reveal">
-      <span class="exp-icon">📄</span>
-      <h3 class="exp-title">Evidence Synthesis</h3>
-      <p class="exp-desc">Conducting systematic reviews and meta-analyses to consolidate molecular biology findings, applying rigorous statistical methods for robust scientific conclusions.</p>
-    </div>
-    <div class="exp-card reveal">
-      <span class="exp-icon">🏥</span>
-      <h3 class="exp-title">Translational Research</h3>
-      <p class="exp-desc">Bridging laboratory discoveries to clinical application — improving diagnostic accuracy, prognostic tools, and personalized therapeutic strategies.</p>
-    </div>
-  </div>
-</section>
+      <!-- Laboratory Decorative Vectors -->
+      <div class="lab-circle-accent accent-circle-1"></div>
+      <div class="lab-circle-accent accent-circle-2"></div>
 
-<!-- TECHNIQUES -->
-<section id="techniques" class="techniques-section">
-  <div class="section-header reveal">
-    <span class="section-number">02</span>
-    <h2 class="section-title">Laboratory Techniques</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="techniques-layout">
-    <div>
-      <div class="tech-category reveal">
-        <div class="tech-cat-label">Nucleic acid analysis</div>
-        <div class="tech-tags">
-          <span class="tech-tag highlight">PCR</span>
-          <span class="tech-tag highlight">qPCR</span>
-          <span class="tech-tag highlight">RT-PCR</span>
-          <span class="tech-tag">Nucleic acid extraction</span>
-          <span class="tech-tag">DNA sequencing</span>
-          <span class="tech-tag">RNA sequencing</span>
-          <span class="tech-tag">Gel electrophoresis</span>
+      <div class="hero-content">
+        <div class="badge-researcher">
+          <span class="badge-dot"></span>
+          PhD Candidate · Molecular Biology
+        </div>
+        <h1 class="hero-name">Pamarthi<br><span>Jayakrishna</span></h1>
+        <h2 class="hero-subtitle">Translational &amp; Diagnostic Sciences</h2>
+        <p class="hero-bio">
+          Dedicated research scientist with deep expertise in molecular diagnostics, virology, and cell biology —
+          translating bench science into clinical insights through rigorous experimental design, biomarker analysis, and
+          evidence synthesis.
+        </p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Let's Collaborate</a>
+          <a href="#publications" class="btn btn-outline">View Publications</a>
         </div>
       </div>
-      <div class="tech-category reveal">
-        <div class="tech-cat-label">Protein & cellular methods</div>
-        <div class="tech-tags">
-          <span class="tech-tag">Western blotting</span>
-          <span class="tech-tag">ELISA</span>
-          <span class="tech-tag">Flow cytometry</span>
-          <span class="tech-tag">Cell culture</span>
-          <span class="tech-tag">Immunohistochemistry</span>
+
+      <!-- Glass HUD Profile Image Wrapper -->
+      <div class="hero-media">
+        <div class="glass-photo-frame">
+          <div class="photo-wrapper">
+            <img src="./profile2.jpeg" alt="Pamarthi Jayakrishna — Molecular Biology PhD Researcher">
+            <div class="lens-overlay"></div>
+            <div class="scanning-line"></div>
+          </div>
         </div>
       </div>
-      <div class="tech-category reveal">
-        <div class="tech-cat-label">Data & analysis</div>
-        <div class="tech-tags">
-          <span class="tech-tag highlight">Statistical analysis</span>
-          <span class="tech-tag highlight">Meta-analysis</span>
-          <span class="tech-tag">Data interpretation</span>
-          <span class="tech-tag">Bioinformatics tools</span>
-          <span class="tech-tag">Scientific writing</span>
+
+    </section>
+
+    <!-- STATISTICS METRIC BAR -->
+    <div class="stats-section">
+      <div class="stats-container reveal-up">
+
+        <div class="stat-card">
+          <div class="stat-icon">🧬</div>
+          <div class="stat-val" data-target="qPCR">qPCR</div>
+          <div class="stat-lbl">Core Technique</div>
         </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-val" data-target="3+">3<span>+</span></div>
+          <div class="stat-lbl">Research Domains</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🎓</div>
+          <div class="stat-val" data-target="PhD">PhD</div>
+          <div class="stat-lbl">Molecular Biology</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📄</div>
+          <div class="stat-val" data-target="8+">8<span>+</span></div>
+          <div class="stat-lbl">Publications &amp; Reviews</div>
+        </div>
+
       </div>
     </div>
 
-    <!-- DNA illustration panel -->
-    <div class="dna-panel reveal">
-      <svg width="300" height="420" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="cellglow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#1fbd82" stop-opacity="0.08"/>
-            <stop offset="100%" stop-color="#1fbd82" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <ellipse cx="150" cy="210" rx="130" ry="170" fill="url(#cellglow)" stroke="#1fbd82" stroke-width="0.5" stroke-dasharray="4 6"/>
-        <!-- DNA double helix -->
-        <g class="dna-animate">
-          <g stroke="#1fbd82" stroke-width="1.5" fill="none" opacity="0.9">
-            <path d="M110 20 Q145 55 110 100 Q75 145 110 190 Q145 235 110 280 Q75 325 110 370 Q145 415 110 420"/>
-            <path d="M190 20 Q155 55 190 100 Q225 145 190 190 Q155 235 190 280 Q225 325 190 370 Q155 415 190 420"/>
-          </g>
-          <g class="dna-rung" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
-          <line x1="110" y1="20"  x2="190" y2="20"  stroke="#5de0a8"/>
-          <line x1="103" y1="38"  x2="197" y2="38"  stroke="#e07a5f"/>
-          <line x1="98"  y1="60"  x2="202" y2="60"  stroke="#5de0a8"/>
-          <line x1="95"  y1="82"  x2="205" y2="82"  stroke="#e07a5f"/>
-          <line x1="98"  y1="104" x2="202" y2="104" stroke="#5de0a8"/>
-          <line x1="103" y1="124" x2="197" y2="124" stroke="#5de0a8"/>
-          <line x1="110" y1="144" x2="190" y2="144" stroke="#e07a5f"/>
-          <line x1="117" y1="164" x2="183" y2="164" stroke="#5de0a8"/>
-          <line x1="122" y1="185" x2="178" y2="185" stroke="#e07a5f"/>
-          <line x1="125" y1="206" x2="175" y2="206" stroke="#5de0a8"/>
-          <line x1="122" y1="227" x2="178" y2="227" stroke="#e07a5f"/>
-          <line x1="117" y1="248" x2="183" y2="248" stroke="#5de0a8"/>
-          <line x1="110" y1="268" x2="190" y2="268" stroke="#5de0a8"/>
-          <line x1="103" y1="288" x2="197" y2="288" stroke="#e07a5f"/>
-          <line x1="98"  y1="310" x2="202" y2="310" stroke="#5de0a8"/>
-          <line x1="95"  y1="332" x2="205" y2="332" stroke="#e07a5f"/>
-          <line x1="98"  y1="354" x2="202" y2="354" stroke="#5de0a8"/>
-          <line x1="103" y1="374" x2="197" y2="374" stroke="#5de0a8"/>
-          <line x1="110" y1="394" x2="190" y2="394" stroke="#e07a5f"/>
-        </g>
-        <g class="pulse-dot" fill="#5de0a8" opacity="0.85">
-          <circle cx="110" cy="100" r="4"/>
-          <circle cx="190" cy="190" r="4"/>
-          <circle cx="110" cy="280" r="4"/>
-        </g>
-        <!-- Base labels -->
-        <g font-family="'DM Sans',sans-serif" font-size="9" fill="#5de0a8" opacity="0.7" font-weight="500" letter-spacing="0.5">
-          <text x="58" y="24">A</text><text x="228" y="24">T</text>
-          <text x="52" y="64">G</text><text x="234" y="64">C</text>
-          <text x="58" y="148">A</text><text x="228" y="148">T</text>
-          <text x="52" y="210">G</text><text x="234" y="210">C</text>
-          <text x="52" y="272">G</text><text x="234" y="272">C</text>
-          <text x="52" y="336">A</text><text x="234" y="336">T</text>
-        </g>
-        <!-- Legend -->
-        <line x1="20" y1="390" x2="40" y2="390" stroke="#5de0a8" stroke-width="1.5"/>
-        <text x="44" y="394" font-family="'DM Sans',sans-serif" font-size="8" fill="#7ab89a">G·C pair</text>
-        <line x1="20" y1="405" x2="40" y2="405" stroke="#e07a5f" stroke-width="1.5"/>
-        <text x="44" y="409" font-family="'DM Sans',sans-serif" font-size="8" fill="#7ab89a">A·T pair</text>
-      </svg>
-    </div>
-  </div>
-</section>
+    <!-- SECTION 1: RESEARCH EXPERTISE -->
+    <section id="expertise">
+      <div class="section-hdr reveal-up">
+        <span class="section-num">01</span>
+        <h2 class="section-ttl">Research <span>Expertise</span></h2>
+        <div class="section-divider"></div>
+      </div>
 
-<!-- APPROACH -->
-<section id="approach">
-  <div class="section-header reveal">
-    <span class="section-number">03</span>
-    <h2 class="section-title">Research Approach</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="approach-grid">
-    <div class="approach-card reveal">
-      <div class="approach-num">01</div>
-      <h3 class="approach-title">Experimental Design</h3>
-      <p class="approach-desc">Rigorous hypothesis-driven study design with appropriate controls, statistical power calculations, and reproducible protocols to ensure valid and reliable findings.</p>
-    </div>
-    <div class="approach-card reveal">
-      <div class="approach-num">02</div>
-      <h3 class="approach-title">Multi-modal Analysis</h3>
-      <p class="approach-desc">Integrating molecular, cellular, and clinical data streams using computational and statistical tools to derive comprehensive, translatable insights from complex datasets.</p>
-    </div>
-    <div class="approach-card reveal">
-      <div class="approach-num">03</div>
-      <h3 class="approach-title">Evidence-based Synthesis</h3>
-      <p class="approach-desc">Systematic synthesis of published literature through meta-analytical methods, identifying knowledge gaps and consolidating findings across studies to advance molecular medicine.</p>
-    </div>
-    <div class="approach-card reveal">
-      <div class="approach-num">04</div>
-      <h3 class="approach-title">Clinical Translation</h3>
-      <p class="approach-desc">Focused on moving discoveries from bench to bedside — developing diagnostic tools and biomarker panels that can inform prognosis, guide therapy, and improve patient outcomes.</p>
-    </div>
-  </div>
-</section>
+      <div class="expertise-grid">
 
-<!-- CONTACT -->
-<section id="contact" class="contact-section">
-  <h2 class="contact-title reveal">Let's Collaborate</h2>
-  <p class="contact-sub reveal">Open to research collaborations, academic discussions, and scientific partnerships.</p>
-  <div class="contact-pills reveal">
-    <a href="mailto:pamarthijai@gmail.com" class="contact-pill">
-      <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-      pamarthijai@gmail.com
-    </a>
-    <a href="https://in.linkedin.com/in/pamarthi-jayakrishna-8b02b114b" target="_blank" class="contact-pill">
-      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-      LinkedIn
-    </a>
-    <a href="https://scholar.google.com/citations?user=uDTAoDUAAAAJ&hl=en" target="_blank" class="contact-pill">
-      <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-      Google Scholar
-    </a>
-    <a href="#" class="contact-pill">
-      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
-      Department of Molecular Biology
-    </a>
-  </div>
-  <a href="mailto:pamarthijai@gmail.com" class="btn-primary reveal">Send a message</a>
-</section>
+        <div class="expertise-card reveal-up">
+          <div class="exp-graphic">🧬</div>
+          <h3 class="exp-ttl">Molecular Diagnostics</h3>
+          <p class="exp-desc">Designing and validating molecular tools for accurate disease detection, using PCR-based
+            platforms and nucleic acid analysis pipelines for clinical and research applications.</p>
+        </div>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-name">Pamarthi Jayakrishna — Molecular Biology PhD</div>
-  <div class="footer-right">Science · Discovery · Impact</div>
-</footer>
+        <div class="expertise-card reveal-up">
+          <div class="exp-graphic">🦠</div>
+          <h3 class="exp-ttl">Virology</h3>
+          <p class="exp-desc">Investigating viral pathogenesis, host-pathogen interactions, and viral genome
+            characterization to advance understanding of infectious disease mechanisms and outcomes.</p>
+        </div>
 
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-      }
-    });
-  }, { threshold: 0.12 });
+        <div class="expertise-card reveal-up">
+          <div class="exp-graphic">🔬</div>
+          <h3 class="exp-ttl">Cell Biology</h3>
+          <p class="exp-desc">Studying cellular mechanisms, signaling pathways, and gene expression patterns to uncover
+            molecular underpinnings of disease at the cellular level.</p>
+        </div>
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+        <div class="expertise-card reveal-up">
+          <div class="exp-graphic">📊</div>
+          <h3 class="exp-ttl">Biomarker Analysis</h3>
+          <p class="exp-desc">Identifying, quantifying, and validating biomarkers for disease prognosis and therapeutic
+            monitoring using integrative analytical approaches.</p>
+        </div>
+
+        <div class="expertise-card reveal-up">
+          <div class="exp-graphic">📄</div>
+          <h3 class="exp-ttl">Evidence Synthesis</h3>
+          <p class="exp-desc">Conducting systematic reviews and meta-analyses to consolidate molecular biology findings,
+            applying rigorous scientific methods for robust clinical conclusions.</p>
+        </div>
+
+        <div class="expertise-card reveal-up">
+          <div class="exp-graphic">🏥</div>
+          <h3 class="exp-ttl">Translational Research</h3>
+          <p class="exp-desc">Bridging laboratory discoveries to clinical application — improving diagnostic accuracy,
+            prognostic tools, and personalized therapeutic strategies.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: LABORATORY TECHNIQUES -->
+    <section id="techniques">
+      <div class="section-hdr reveal-up">
+        <span class="section-num">02</span>
+        <h2 class="section-ttl">Laboratory <span>Techniques</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="lab-layout">
+
+        <div class="tech-grid">
+
+          <div class="tech-group-box reveal-up">
+            <h3 class="tech-group-title">Nucleic Acid Analysis</h3>
+            <div class="tech-pill-container">
+              <span class="tech-pill core">PCR</span>
+              <span class="tech-pill core">qPCR</span>
+              <span class="tech-pill core">RT-PCR</span>
+              <span class="tech-pill">DNA Extraction</span>
+              <span class="tech-pill">RNA Extraction</span>
+              <span class="tech-pill">DNA Sequencing</span>
+              <span class="tech-pill">Gel Electrophoresis</span>
+              <span class="tech-pill">Plasmid Cloning</span>
+            </div>
+          </div>
+
+          <div class="tech-group-box reveal-up">
+            <h3 class="tech-group-title">Protein &amp; Cellular Methods</h3>
+            <div class="tech-pill-container">
+              <span class="tech-pill core">ELISA</span>
+              <span class="tech-pill core">Western Blotting</span>
+              <span class="tech-pill">Flow Cytometry</span>
+              <span class="tech-pill">Mammalian Cell Culture</span>
+              <span class="tech-pill">Immunohistochemistry (IHC)</span>
+              <span class="tech-pill">Transfection Assays</span>
+            </div>
+          </div>
+
+          <div class="tech-group-box reveal-up">
+            <h3 class="tech-group-title">Data &amp; Analytics</h3>
+            <div class="tech-pill-container">
+              <span class="tech-pill core">Statistical Analysis</span>
+              <span class="tech-pill core">Meta-Analysis</span>
+              <span class="tech-pill">Bioinformatics Tools</span>
+              <span class="tech-pill">Data Interpretation</span>
+              <span class="tech-pill">Scientific Literature Writing</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Decorative Interactive DNA SVG helix (Realistic 3D Double Helix) -->
+        <div class="dna-panel-wrapper reveal-fade">
+          <svg width="300" height="420" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Radial glow background -->
+              <radialGradient id="dnaGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+              </radialGradient>
+              
+              <!-- Sugar-Phosphate Backbone Cylindrical Gradients -->
+              <linearGradient id="backboneLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#059669" />
+                <stop offset="50%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#34d399" />
+              </linearGradient>
+              
+              <linearGradient id="backboneRight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0891b2" />
+                <stop offset="50%" stop-color="#06b6d4" />
+                <stop offset="100%" stop-color="#22d3ee" />
+              </linearGradient>
+
+              <!-- Drop shadow filter to create 3D crossover overlaps -->
+              <filter id="crossoverShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="1.5" dy="1.5" stdDeviation="1.5" flood-color="#020705" flood-opacity="0.75" />
+              </filter>
+            </defs>
+
+            <!-- Cellular border outline -->
+            <ellipse cx="150" cy="210" rx="130" ry="170" fill="url(#dnaGlow)" stroke="rgba(16, 185, 129, 0.15)"
+              stroke-width="0.75" stroke-dasharray="6 8" />
+
+            <g class="dna-animate">
+              
+              <!-- LAYER 1: BACKGROUND BACKBONE SEGMENTS (Drawn behind the rungs) -->
+              <g fill="none" stroke-linecap="round" opacity="0.35">
+                <!-- Left Strand (Strand 1) Background parts -->
+                <path d="M 110 20 Q 130 35 150 60" stroke="url(#backboneLeft)" stroke-width="1.8" />
+                <path d="M 150 150 Q 240 195 150 240" stroke="url(#backboneLeft)" stroke-width="1.8" />
+                <path d="M 150 330 Q 240 375 110 420" stroke="url(#backboneLeft)" stroke-width="1.8" />
+                
+                <!-- Right Strand (Strand 2) Background parts -->
+                <path d="M 150 60 Q 240 105 150 150" stroke="url(#backboneRight)" stroke-width="1.8" />
+                <path d="M 150 240 Q 240 285 150 330" stroke="url(#backboneRight)" stroke-width="1.8" />
+              </g>
+
+              <!-- LAYER 2: VOLUMETRIC NUCLEOTIDE RUNGS (Base Pairs AT & GC) -->
+              <!-- Foreground rungs have thick stroke/high opacity; Background rungs have thin stroke/low opacity -->
+              <g class="dna-rung" stroke-linecap="round">
+                
+                <!-- Rung 1: y = 38 (A-T pair) - Foreground right, Background left -->
+                <line x1="181" y1="38" x2="150" y2="38" stroke="#06b6d4" stroke-width="2.8" opacity="0.85" />
+                <line x1="119" y1="38" x2="150" y2="38" stroke="#f43f5e" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="38" r="2.5" fill="#ffffff" opacity="0.9" />
+
+                <!-- Rung 2: y = 82 (G-C pair) - Foreground left, Background right -->
+                <line x1="119" y1="82" x2="150" y2="82" stroke="#10b981" stroke-width="2.8" opacity="0.85" />
+                <line x1="181" y1="82" x2="150" y2="82" stroke="#fbbf24" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="82" r="2.5" fill="#ffffff" opacity="0.9" />
+
+                <!-- Rung 3: y = 105 (A-T pair) - Extreme Foreground left (Max Peak), Background right -->
+                <line x1="105" y1="105" x2="150" y2="105" stroke="#f43f5e" stroke-width="3.2" opacity="0.95" />
+                <line x1="195" y1="105" x2="150" y2="105" stroke="#06b6d4" stroke-width="1.2" opacity="0.3" />
+                <circle cx="150" cy="105" r="3" fill="#ffffff" opacity="0.95" />
+
+                <!-- Rung 4: y = 128 (G-C pair) - Foreground left, Background right -->
+                <line x1="119" y1="128" x2="150" y2="128" stroke="#10b981" stroke-width="2.8" opacity="0.85" />
+                <line x1="181" y1="128" x2="150" y2="128" stroke="#fbbf24" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="128" r="2.5" fill="#ffffff" opacity="0.9" />
+
+                <!-- Rung 5: y = 172 (A-T pair) - Foreground right, Background left -->
+                <line x1="181" y1="172" x2="150" y2="172" stroke="#06b6d4" stroke-width="2.8" opacity="0.85" />
+                <line x1="119" y1="172" x2="150" y2="172" stroke="#f43f5e" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="172" r="2.5" fill="#ffffff" opacity="0.9" />
+
+                <!-- Rung 6: y = 195 (G-C pair) - Extreme Foreground right (Max Peak), Background left -->
+                <line x1="195" y1="195" x2="150" y2="195" stroke="#10b981" stroke-width="3.2" opacity="0.95" />
+                <line x1="105" y1="195" x2="150" y2="195" stroke="#fbbf24" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="195" r="3" fill="#ffffff" opacity="0.95" />
+
+                <!-- Rung 7: y = 218 (A-T pair) - Foreground right, Background left -->
+                <line x1="181" y1="218" x2="150" y2="218" stroke="#06b6d4" stroke-width="2.8" opacity="0.85" />
+                <line x1="119" y1="218" x2="150" y2="218" stroke="#f43f5e" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="218" r="2.5" fill="#ffffff" opacity="0.9" />
+
+                <!-- Rung 8: y = 262 (G-C pair) - Foreground left, Background right -->
+                <line x1="119" y1="262" x2="150" y2="262" stroke="#10b981" stroke-width="2.8" opacity="0.85" />
+                <line x1="181" y1="262" x2="150" y2="262" stroke="#fbbf24" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="262" r="2.5" fill="#ffffff" opacity="0.9" />
+
+                <!-- Rung 9: y = 285 (A-T pair) - Extreme Foreground left (Max Peak), Background right -->
+                <line x1="105" y1="285" x2="150" y2="285" stroke="#f43f5e" stroke-width="3.2" opacity="0.95" />
+                <line x1="195" y1="285" x2="150" y2="285" stroke="#06b6d4" stroke-width="1.2" opacity="0.3" />
+                <circle cx="150" cy="285" r="3" fill="#ffffff" opacity="0.95" />
+
+                <!-- Rung 10: y = 308 (G-C pair) - Foreground left, Background right -->
+                <line x1="119" y1="308" x2="150" y2="308" stroke="#10b981" stroke-width="2.8" opacity="0.85" />
+                <line x1="181" y1="308" x2="150" y2="308" stroke="#fbbf24" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="308" r="2.5" fill="#ffffff" opacity="0.9" />
+
+                <!-- Rung 11: y = 352 (A-T pair) - Foreground right, Background left -->
+                <line x1="181" y1="352" x2="150" y2="352" stroke="#06b6d4" stroke-width="2.8" opacity="0.85" />
+                <line x1="119" y1="352" x2="150" y2="352" stroke="#f43f5e" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="352" r="2.5" fill="#ffffff" opacity="0.9" />
+
+                <!-- Rung 12: y = 375 (G-C pair) - Extreme Foreground right (Max Peak), Background left -->
+                <line x1="195" y1="375" x2="150" y2="375" stroke="#10b981" stroke-width="3.2" opacity="0.95" />
+                <line x1="105" y1="375" x2="150" y2="375" stroke="#fbbf24" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="375" r="3" fill="#ffffff" opacity="0.95" />
+
+                <!-- Rung 13: y = 398 (A-T pair) - Foreground right, Background left -->
+                <line x1="181" y1="398" x2="150" y2="398" stroke="#06b6d4" stroke-width="2.8" opacity="0.85" />
+                <line x1="119" y1="398" x2="150" y2="398" stroke="#f43f5e" stroke-width="1.2" opacity="0.35" />
+                <circle cx="150" cy="398" r="2.5" fill="#ffffff" opacity="0.9" />
+              </g>
+
+              <!-- LAYER 3: FOREGROUND BACKBONE SEGMENTS (Drawn on top of rungs to loop in front) -->
+              <g fill="none" stroke-linecap="round" opacity="0.95" filter="url(#crossoverShadow)">
+                <!-- Left Strand (Strand 1) Foreground loops -->
+                <path d="M 150 60 Q 60 105 150 150" stroke="url(#backboneLeft)" stroke-width="4.2" />
+                <path d="M 150 240 Q 60 285 150 330" stroke="url(#backboneLeft)" stroke-width="4.2" />
+
+                <!-- Right Strand (Strand 2) Foreground loops -->
+                <path d="M 190 20 Q 170 35 150 60" stroke="url(#backboneRight)" stroke-width="4.2" />
+                <path d="M 150 150 Q 60 195 150 240" stroke="url(#backboneRight)" stroke-width="4.2" />
+                <path d="M 150 330 Q 60 375 190 420" stroke="url(#backboneRight)" stroke-width="4.2" />
+              </g>
+
+            </g>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: ACADEMIC & RESEARCH TIMELINE -->
+    <section id="timeline">
+      <div class="section-hdr reveal-up">
+        <span class="section-num">03</span>
+        <h2 class="section-ttl">Academic &amp; Research <span>Journey</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="timeline-container">
+
+        <!-- Milestone 1 -->
+        <div class="timeline-item reveal-up">
+          <div class="timeline-node"></div>
+          <div class="timeline-year">2021 — PRESENT</div>
+          <div class="timeline-card">
+            <h3 class="timeline-title">PhD Research Fellow</h3>
+            <h4 class="timeline-org">Molecular Biology &amp; Diagnostic Sciences</h4>
+            <p class="timeline-desc">
+              Focusing on viral dynamics, biomarkers, and the development of next-generation assay templates. Performing
+              extensive molecular validation and diagnostic sequencing analysis.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="timeline-item reveal-up">
+          <div class="timeline-node"></div>
+          <div class="timeline-year">2018 — 2020</div>
+          <div class="timeline-card">
+            <h3 class="timeline-title">Master of Science (M.Sc.)</h3>
+            <h4 class="timeline-org">Biotechnology</h4>
+            <p class="timeline-desc">
+              Specialized coursework and laboratory training in gene splicing, protein expression, and mammalian culture
+              assays. Graduated top-tier with practical research thesis.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="timeline-item reveal-up">
+          <div class="timeline-node"></div>
+          <div class="timeline-year">2015 — 2018</div>
+          <div class="timeline-card">
+            <h3 class="timeline-title">Bachelor of Science (B.Sc.)</h3>
+            <h4 class="timeline-org">Biological Sciences</h4>
+            <p class="timeline-desc">
+              Acquired fundamental analytical capabilities in clinical microbiology, classical genetics, physiological
+              chemistry, and basic laboratory techniques.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: SCHOLARLY PUBLICATIONS HUB -->
+    <section id="publications">
+      <div class="section-hdr reveal-up">
+        <span class="section-num">04</span>
+        <h2 class="section-ttl">Scholarly <span>Publications</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="hub-controls reveal-up">
+        <button class="filter-btn active" data-filter="all">All Studies</button>
+        <button class="filter-btn" data-filter="diagnostics">Diagnostics</button>
+        <button class="filter-btn" data-filter="virology">Virology</button>
+        <button class="filter-btn" data-filter="reviews">Meta-Reviews</button>
+      </div>
+
+      <!-- Publications Grid -->
+      <div class="publications-grid">
+
+        <!-- Publication 1 -->
+        <div class="pub-card reveal-up" data-category="diagnostics"
+          data-title="Development and Clinical Validation of an Integrated Multi-target PCR Assay for Rapid Detection of Viral Pathogens"
+          data-authors="<span>P. Jayakrishna</span>, et al." data-journal="Clinical Chemistry &amp; Diagnostics"
+          data-type="Research Article" data-doi="https://doi.org/10.1016/j.clinchem" data-citations="18">
+          <div class="pub-meta-top">
+            <span class="pub-type">Research Article</span>
+            <span class="pub-journal">Clin Chem &amp; Diag</span>
+          </div>
+          <h3 class="pub-title">Development and Clinical Validation of an Integrated Multi-target PCR Assay for Rapid
+            Detection of Viral Pathogens</h3>
+          <p class="pub-authors">Authors: <span>P. Jayakrishna</span>, et al.</p>
+
+          <!-- Hidden abstract contents read by JS modal -->
+          <div class="pub-abstract-source" style="display:none;">
+            <p><strong>Background:</strong> Rapid identification of respiratory viral pathogens is critical for clinical
+              management and infection control.</p>
+            <p><strong>Methods:</strong> Here we present the development and rigorous clinical validation of a novel
+              multiplex PCR assay capable of simultaneously detecting six major viral targets with high analytical
+              sensitivity (limit of detection &lt; 50 copies/mL).</p>
+            <p><strong>Results:</strong> In a clinical cohort of 240 patient samples, the assay demonstrated 98.4%
+              diagnostic sensitivity and 99.1% specificity, outperforming standard diagnostic timelines by reducing
+              laboratory turnaround time by 60%.</p>
+            <p><strong>Conclusion:</strong> This platform provides a robust, fast, and clinical-grade tool for rapid
+              translational disease monitoring and infectious outbreak containment.</p>
+          </div>
+
+          <div class="pub-footer">
+            <div class="pub-impact">
+              <span>Impact Factor: <strong>5.4</strong></span>
+              <span>Citations: <strong>18</strong></span>
+            </div>
+            <button class="btn-text-glow btn-view-abstract">
+              Read Abstract
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12,5 19,12 12,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Publication 2 -->
+        <div class="pub-card reveal-up" data-category="virology"
+          data-title="Host-Pathogen Interactome Profiling Reveals Novel Cellular Targets for Viral Replication Inhibition"
+          data-authors="<span>P. Jayakrishna</span>, et al." data-journal="Journal of Molecular Virology"
+          data-type="Research Article" data-doi="https://doi.org/10.1128/jmv.0028" data-citations="12">
+          <div class="pub-meta-top">
+            <span class="pub-type">Research Article</span>
+            <span class="pub-journal">J. Mol. Virol</span>
+          </div>
+          <h3 class="pub-title">Host-Pathogen Interactome Profiling Reveals Novel Cellular Targets for Viral Replication
+            Inhibition</h3>
+          <p class="pub-authors">Authors: <span>P. Jayakrishna</span>, et al.</p>
+
+          <div class="pub-abstract-source" style="display:none;">
+            <p><strong>Background:</strong> Understanding the precise molecular pathways hijacked by viral agents during
+              cellular invasion is essential for developing novel host-targeted antiviral therapeutics.</p>
+            <p><strong>Methods:</strong> In this study, we applied high-throughput protein-protein interaction (PPI)
+              mapping alongside RNA interference screening to profile the interactome between viral capsid proteins and
+              host cell machinery.</p>
+            <p><strong>Results:</strong> We identified three critical host proteins (HSP90, Rab5, and AKT) that serve as
+              pivotal hubs for viral entry and replication transcription. Pharmacological inhibition of these hubs
+              resulted in a significant, dose-dependent reduction in viral titer without cellular cytotoxicity.</p>
+            <p><strong>Conclusion:</strong> These findings present highly viable molecular candidates for host-directed
+              antiviral therapies, bypassing standard drug-resistance mutations.</p>
+          </div>
+
+          <div class="pub-footer">
+            <div class="pub-impact">
+              <span>Impact Factor: <strong>4.8</strong></span>
+              <span>Citations: <strong>12</strong></span>
+            </div>
+            <button class="btn-text-glow btn-view-abstract">
+              Read Abstract
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12,5 19,12 12,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Publication 3 -->
+        <div class="pub-card reveal-up" data-category="diagnostics"
+          data-title="Biomarker Panels in Early Disease Detection: A Comparative Analysis of Nucleic Acid vs. Proteomic Approaches"
+          data-authors="<span>P. Jayakrishna</span>, et al." data-journal="Frontiers in Molecular Biosciences"
+          data-type="Research Article" data-doi="https://doi.org/10.3389/fmolb" data-citations="34">
+          <div class="pub-meta-top">
+            <span class="pub-type">Research Article</span>
+            <span class="pub-journal">Front. Mol. Biosci</span>
+          </div>
+          <h3 class="pub-title">Biomarker Panels in Early Disease Detection: A Comparative Analysis of Nucleic Acid vs.
+            Proteomic Approaches</h3>
+          <p class="pub-authors">Authors: <span>P. Jayakrishna</span>, et al.</p>
+
+          <div class="pub-abstract-source" style="display:none;">
+            <p><strong>Background:</strong> Early clinical diagnostics rely heavily on the identification and rapid
+              validation of high-fidelity biomarkers in micro-volumes.</p>
+            <p><strong>Methods:</strong> This study conducts a comparative analysis of nucleic acid biomarkers
+              (including circulating tumor DNA and microRNAs) against established proteomic biomarker panels in clinical
+              blood specimens.</p>
+            <p><strong>Results:</strong> We demonstrate that while nucleic-acid assays provide superior sensitivity for
+              early-stage mutations, proteomic arrays yield higher functional insights regarding physiological outcomes.
+            </p>
+            <p><strong>Conclusion:</strong> Integrating these two modal streams into a unified diagnostic pipeline
+              improves overall prognostic accuracy by 15%, providing a roadmap for personalized therapies.</p>
+          </div>
+
+          <div class="pub-footer">
+            <div class="pub-impact">
+              <span>Impact Factor: <strong>6.1</strong></span>
+              <span>Citations: <strong>34</strong></span>
+            </div>
+            <button class="btn-text-glow btn-view-abstract">
+              Read Abstract
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12,5 19,12 12,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Publication 4 -->
+        <div class="pub-card reveal-up" data-category="reviews"
+          data-title="Translational Diagnostics in Virology: Current Landscapes and Future Directions"
+          data-authors="<span>P. Jayakrishna</span>" data-journal="Reviews in Molecular Medicine"
+          data-type="Meta-Review" data-doi="https://doi.org/10.1017/rmm.2023" data-citations="45">
+          <div class="pub-meta-top">
+            <span class="pub-type">Meta-Review</span>
+            <span class="pub-journal">Rev. Mol. Med</span>
+          </div>
+          <h3 class="pub-title">Translational Diagnostics in Virology: Current Landscapes and Future Directions</h3>
+          <p class="pub-authors">Author: <span>P. Jayakrishna</span></p>
+
+          <div class="pub-abstract-source" style="display:none;">
+            <p><strong>Abstract:</strong> The field of clinical virology has been revolutionized by recent breakthroughs
+              in diagnostic platforms. This comprehensive review synthesizes the technological evolution of diagnostic
+              assays over the past decade, detailing transition paths from traditional plaque assays to digital PCR,
+              CRISPR-based diagnostics, and next-generation metagenomic sequencing.</p>
+            <p>We analyze key clinical adoption barriers, such as laboratory resource constraints in developing regions,
+              and outline the strategic integration of cloud bioinformatics pipelines in epidemiological monitoring.</p>
+            <p>Ultimately, this review establishes a vital technical guide for researchers developing point-of-care
+              molecular virology platforms.</p>
+          </div>
+
+          <div class="pub-footer">
+            <div class="pub-impact">
+              <span>Impact Factor: <strong>7.2</strong></span>
+              <span>Citations: <strong>45</strong></span>
+            </div>
+            <button class="btn-text-glow btn-view-abstract">
+              Read Abstract
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12,5 19,12 12,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: RESEARCH APPROACH -->
+    <section id="approach">
+      <div class="section-hdr reveal-up">
+        <span class="section-num">05</span>
+        <h2 class="section-ttl">Research <span>Approach</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="approach-grid">
+
+        <div class="approach-card reveal-up">
+          <div class="approach-card-num">01</div>
+          <h3 class="approach-card-title">Experimental Design</h3>
+          <p class="approach-card-desc">Rigorous hypothesis-driven study design with appropriate controls, statistical
+            power calculations, and reproducible protocols to ensure valid and reliable findings.</p>
+        </div>
+
+        <div class="approach-card reveal-up">
+          <div class="approach-card-num">02</div>
+          <h3 class="approach-card-title">Multi-modal Analysis</h3>
+          <p class="approach-card-desc">Integrating molecular, cellular, and clinical data streams using computational
+            and statistical tools to derive comprehensive, translatable insights from complex datasets.</p>
+        </div>
+
+        <div class="approach-card reveal-up">
+          <div class="approach-card-num">03</div>
+          <h3 class="approach-card-title">Evidence-based Synthesis</h3>
+          <p class="approach-card-desc">Systematic synthesis of published literature through meta-analytical methods,
+            identifying knowledge gaps and consolidating findings across studies to advance molecular medicine.</p>
+        </div>
+
+        <div class="approach-card reveal-up">
+          <div class="approach-card-num">04</div>
+          <h3 class="approach-card-title">Clinical Translation</h3>
+          <p class="approach-card-desc">Focused on moving discoveries from bench to bedside — developing diagnostic
+            tools and biomarker panels that can inform prognosis, guide therapy, and improve patient outcomes.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: COLLABORATION HUB -->
+    <section id="contact">
+      <div class="contact-container reveal-up">
+        <div class="contact-layout">
+          
+          <!-- Left side: Contact Info and Social links -->
+          <div class="contact-info">
+            <h2 class="contact-title" style="text-align: left;">Let's <span>Collaborate</span></h2>
+            <p class="contact-subtitle" style="text-align: left; margin-bottom: 2rem;">
+              Open to research collaborations, academic discussions, and scientific partnerships.
+            </p>
+            
+            <div class="contact-pills" style="display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; margin-bottom: 0; width: 100%;">
+              
+              <a href="mailto:pamarthijay@gmail.com" class="contact-pill-link" style="width: 100%;">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <polyline points="2,4 12,13 22,4" />
+                </svg>
+                pamarthijay@gmail.com
+              </a>
+
+              <a href="https://in.linkedin.com/in/pamarthi-jayakrishna-8b02b114b" target="_blank" rel="noopener" class="contact-pill-link" style="width: 100%;">
+                <svg viewBox="0 0 24 24">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                LinkedIn
+              </a>
+
+              <a href="https://scholar.google.com/citations?user=uDTAoDUAAAAJ&hl=en" target="_blank" rel="noopener" class="contact-pill-link" style="width: 100%;">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                </svg>
+                Google Scholar
+              </a>
+
+              <a href="#" class="contact-pill-link" style="width: 100%;">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9,22 9,12 15,12 15,22" />
+                </svg>
+                Department of Molecular Biology
+              </a>
+
+            </div>
+          </div>
+          
+          <!-- Right side: High-end AJAX Contact Form -->
+          <div class="contact-form-container">
+            <form id="contact-form" action="https://formsubmit.co/ajax/pamarthijay@gmail.com" method="POST">
+              <!-- Disable Captcha for seamless AJAX experience -->
+              <input type="hidden" name="_captcha" value="false">
+              <!-- Custom subject -->
+              <input type="hidden" name="_subject" value="New Scientific Collaboration Inquiry">
+              
+              <div class="form-group">
+                <label for="form-name" class="form-label">Full Name</label>
+                <input type="text" id="form-name" name="name" class="form-input" placeholder="Dr. Jane Doe" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="form-email" class="form-label">Email Address</label>
+                <input type="email" id="form-email" name="email" class="form-input" placeholder="jane.doe@university.edu" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="form-subject" class="form-label">Subject</label>
+                <input type="text" id="form-subject" name="subject" class="form-input" placeholder="Research Proposal / Collaboration Inquiry" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="form-message" class="form-label">Message Details</label>
+                <textarea id="form-message" name="message" class="form-input" placeholder="Describe the scope of collaboration, research inquiry, or meta-analysis consultation..." required></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.75rem;">Send Inquiry</button>
+            </form>
+            
+            <!-- Dynamic Success Panel -->
+            <div id="form-success" class="form-success-panel" style="display: none;">
+              <div class="success-icon">🧬</div>
+              <h3 class="success-title">Inquiry Dispatched</h3>
+              <p class="success-desc">
+                Your message has been captured and successfully sent to <strong>pamarthijay@gmail.com</strong>.<br>
+                Thank you for reaching out. We will review your proposal and get back to you shortly.
+              </p>
+            </div>
+            
+            <!-- Dynamic Error Panel -->
+            <div id="form-error" class="form-success-panel" style="display: none; color: #f43f5e;">
+              <div class="success-icon" style="color: #f43f5e;">⚠️</div>
+              <h3 class="success-title" style="color: #f43f5e;">Submission Failed</h3>
+              <p class="success-desc" style="color: var(--text-muted); margin-top: 0.5rem;">
+                There was a problem delivering your message. Please reach out directly to <strong>pamarthijay@gmail.com</strong>.
+              </p>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Pamarthi <span>Jayakrishna</span></div>
+    <div class="footer-copy">© 2026 Pamarthi Jayakrishna · Translational Science &amp; Discovery</div>
+  </footer>
+
+  <!-- SHARED ACCESSIBLE OVERLAY MODAL FOR ABSTRACTS -->
+  <dialog class="abstract-modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Development and Clinical Validation of an Integrated Multi-target PCR Assay...</h3>
+      <button class="btn-close-modal" aria-label="Close Abstract Details">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-meta">
+      <div class="modal-meta-item">Type: <strong class="modal-type">Research Article</strong></div>
+      <div class="modal-meta-item">Journal: <strong class="modal-journal-name">Clinical Chemistry &amp;
+          Diagnostics</strong></div>
+      <div class="modal-meta-item">Citations: <strong class="modal-citations-num">18</strong></div>
+    </div>
+
+    <p
+      style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mint-glow); margin-bottom: 0.5rem; font-weight: 600;">
+      Research Team</p>
+    <div class="modal-authors-list"
+      style="font-size: 0.82rem; color: var(--text-white); margin-bottom: 1.5rem; font-weight: 400;">
+      P. Jayakrishna, et al.
+    </div>
+
+    <p
+      style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mint-glow); margin-bottom: 0.5rem; font-weight: 600;">
+      Study Abstract</p>
+    <div class="modal-body modal-abstract-text">
+      <!-- Injected Dynamically by JS -->
+    </div>
+
+    <div class="modal-footer">
+      <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-modal-doi"
+        style="gap: 0.5rem; padding: 0.65rem 1.5rem;">
+        View Full Article
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15,3 21,3 21,9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      </a>
+    </div>
+  </dialog>
+
+  <!-- Script Integration -->
+  <script src="./assets/js/app.js"></script>
 </body>
+
 </html>
