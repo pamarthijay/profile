@@ -957,6 +957,80 @@ section {
   font-weight: 300;
 }
 
+/* ── FEATURED GRANT CARD ── */
+.featured-grant-card {
+  max-width: 900px;
+  margin: 0 auto 3.5rem auto;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(251, 191, 36, 0.03));
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 0 25px rgba(251, 191, 36, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.featured-grant-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #fbbf24, var(--emerald-primary));
+}
+
+.featured-grant-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow: 0 0 35px rgba(251, 191, 36, 0.12), var(--neon-shadow);
+}
+
+.grant-badge {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 1.5rem;
+}
+
+.grant-project-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-white);
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+.grant-meta-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.grant-meta-item strong {
+  color: var(--mint-glow);
+}
+
+.grant-details-text {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-emerald-tint);
+  font-weight: 300;
+}
+
 /* ── PUBLICATIONS & RESEARCH HUB ── */
 .hub-controls {
   display: flex;
@@ -1215,6 +1289,151 @@ dialog.abstract-modal::backdrop {
   gap: 1rem;
 }
 
+/* ── RESEARCH PROJECTS SECTION ── */
+.projects-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 3.5rem;
+}
+
+.proj-filter-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  padding: 0.6rem 1.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.proj-filter-btn:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  color: var(--mint-glow);
+}
+
+.proj-filter-btn.active {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--emerald-primary);
+  color: var(--mint-glow);
+  box-shadow: var(--neon-shadow);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition-smooth);
+}
+
+.project-card:hover {
+  border-color: var(--border-glow);
+  background: var(--bg-card-hover);
+  box-shadow: var(--neon-shadow);
+  transform: translateY(-5px);
+}
+
+.project-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.project-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 4px;
+}
+
+.tag-genomics {
+  color: var(--mint-glow);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.tag-biomarkers {
+  color: var(--clinical-blue);
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+}
+
+.tag-translational {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.project-code {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.project-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-white);
+  margin-bottom: 1rem;
+}
+
+.project-description {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+.project-focus {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.project-focus strong {
+  color: var(--text-white);
+}
+
+.project-footer {
+  border-top: 1px solid rgba(16, 185, 129, 0.08);
+  padding-top: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── RESEARCH APPROACH (CARDS) ── */
 .approach-grid {
   display: grid;
@@ -1276,6 +1495,22 @@ dialog.abstract-modal::backdrop {
 
 /* ── COLLABORATION & CONTACT ── */
 .contact-container {
+  /* Enforce Dark Theme Variables for High Contrast in Light Mode */
+  --text-white: #ffffff;
+  --text-emerald-tint: #ecfdf5;
+  --text-muted: #8da498;
+  --text-dim: #5c7569;
+  --bg-obsidian: #020705;
+  --bg-card: rgba(4, 18, 13, 0.65);
+  --border-light: rgba(16, 185, 129, 0.12);
+  --border-glow: rgba(16, 185, 129, 0.25);
+  --emerald-primary: #10b981;
+  --mint-glow: #34d399;
+  --bio-neon: #059669;
+  --clinical-blue: #06b6d4;
+  --neon-shadow: 0 0 25px rgba(16, 185, 129, 0.18);
+  --neon-shadow-strong: 0 0 35px rgba(16, 185, 129, 0.35);
+
   background: linear-gradient(135deg, rgba(4, 18, 13, 0.85), rgba(3, 10, 7, 0.95));
   border: 1px solid var(--border-light);
   border-radius: 12px;

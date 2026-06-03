@@ -35,14 +35,21 @@
           <li><a href="#techniques">Techniques</a></li>
           <li><a href="#timeline">Journey</a></li>
           <li><a href="#publications">Publications</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#approach">Approach</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle visual theme" title="Toggle visual theme">
           <!-- Sun Icon (Hidden by default in dark mode) -->
-          <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
           <!-- Moon Icon (Visible by default in dark mode) -->
-          <svg class="moon-icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
         </button>
       </div>
     </div>
@@ -111,7 +118,7 @@
 
         <div class="stat-card">
           <div class="stat-icon">📄</div>
-          <div class="stat-val" data-target="8+">8<span>+</span></div>
+          <div class="stat-val" data-target="9">9</div>
           <div class="stat-lbl">Publications &amp; Reviews</div>
         </div>
 
@@ -233,14 +240,14 @@
                 <stop offset="0%" stop-color="#10b981" stop-opacity="0.12" />
                 <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
               </radialGradient>
-              
+
               <!-- Sugar-Phosphate Backbone Cylindrical Gradients -->
               <linearGradient id="backboneLeft" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#059669" />
                 <stop offset="50%" stop-color="#10b981" />
                 <stop offset="100%" stop-color="#34d399" />
               </linearGradient>
-              
+
               <linearGradient id="backboneRight" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#0891b2" />
                 <stop offset="50%" stop-color="#06b6d4" />
@@ -258,14 +265,14 @@
               stroke-width="0.75" stroke-dasharray="6 8" />
 
             <g class="dna-animate">
-              
+
               <!-- LAYER 1: BACKGROUND BACKBONE SEGMENTS (Drawn behind the rungs) -->
               <g fill="none" stroke-linecap="round" opacity="0.35">
                 <!-- Left Strand (Strand 1) Background parts -->
                 <path d="M 110 20 Q 130 35 150 60" stroke="url(#backboneLeft)" stroke-width="1.8" />
                 <path d="M 150 150 Q 240 195 150 240" stroke="url(#backboneLeft)" stroke-width="1.8" />
                 <path d="M 150 330 Q 240 375 110 420" stroke="url(#backboneLeft)" stroke-width="1.8" />
-                
+
                 <!-- Right Strand (Strand 2) Background parts -->
                 <path d="M 150 60 Q 240 105 150 150" stroke="url(#backboneRight)" stroke-width="1.8" />
                 <path d="M 150 240 Q 240 285 150 330" stroke="url(#backboneRight)" stroke-width="1.8" />
@@ -274,7 +281,7 @@
               <!-- LAYER 2: VOLUMETRIC NUCLEOTIDE RUNGS (Base Pairs AT & GC) -->
               <!-- Foreground rungs have thick stroke/high opacity; Background rungs have thin stroke/low opacity -->
               <g class="dna-rung" stroke-linecap="round">
-                
+
                 <!-- Rung 1: y = 38 (A-T pair) - Foreground right, Background left -->
                 <line x1="181" y1="38" x2="150" y2="38" stroke="#06b6d4" stroke-width="2.8" opacity="0.85" />
                 <line x1="119" y1="38" x2="150" y2="38" stroke="#f43f5e" stroke-width="1.2" opacity="0.35" />
@@ -368,18 +375,35 @@
         <div class="section-divider"></div>
       </div>
 
+      <!-- Featured Grant Highlight Card -->
+      <div class="featured-grant-card reveal-up">
+        <div class="grant-badge">🏆 Chancellor Research Fellowship</div>
+        <div class="grant-content">
+          <div class="grant-header-main">
+            <h3 class="grant-project-title">"Dynamics of Serum Pregenomic RNA and Drug withdrawal Predictor Value in HBV Patients with Long-term Anti-viral Therapy"</h3>
+            <div class="grant-meta-info">
+              <span class="grant-meta-item"><strong>Funding Body:</strong> SRM Institute of Science &amp; Technology (SRM IST)</span>
+              <span class="grant-meta-item"><strong>Sanction No:</strong> CRFM006/JU25</span>
+              <span class="grant-meta-item"><strong>Budget:</strong> ₹ 5,00,000/-</span>
+            </div>
+          </div>
+          <p class="grant-details-text">
+            Awarded for doctoral research in the Faculty of Medicine &amp; Health Sciences. Conducting investigations under the mentorship of Dr. J.S. Kumar (HoD &amp; Professor, Dept. of Medicine, SRM Medical College Hospital &amp; Research Centre) focusing on pregenomic RNA dynamics as a biomarker for disease prognosis and viral relapse in chronic hepatitis B patients.
+          </p>
+        </div>
+      </div>
+
       <div class="timeline-container">
 
         <!-- Milestone 1 -->
         <div class="timeline-item reveal-up">
           <div class="timeline-node"></div>
-          <div class="timeline-year">2021 — PRESENT</div>
+          <div class="timeline-year">2024 — PRESENT</div>
           <div class="timeline-card">
             <h3 class="timeline-title">PhD Research Fellow</h3>
-            <h4 class="timeline-org">Molecular Biology &amp; Diagnostic Sciences</h4>
+            <h4 class="timeline-org">SRM University (Chennai, India) · Molecular Biology &amp; Diagnostics</h4>
             <p class="timeline-desc">
-              Focusing on viral dynamics, biomarkers, and the development of next-generation assay templates. Performing
-              extensive molecular validation and diagnostic sequencing analysis.
+              Recipient of the prestigious <strong>Chancellor Research Fellowship 2025</strong>. Conducting molecular research on HBV pregenomic RNA dynamics and drug withdrawal predictor values under the mentorship of Dr. J.S. Kumar.
             </p>
           </div>
         </div>
@@ -387,13 +411,13 @@
         <!-- Milestone 2 -->
         <div class="timeline-item reveal-up">
           <div class="timeline-node"></div>
-          <div class="timeline-year">2018 — 2020</div>
+          <div class="timeline-year">2017 — 2019</div>
           <div class="timeline-card">
-            <h3 class="timeline-title">Master of Science (M.Sc.)</h3>
-            <h4 class="timeline-org">Biotechnology</h4>
+            <h3 class="timeline-title">Master of Science in Medical Lab Technology</h3>
+            <h4 class="timeline-org">Loyola College, University of Madras (Chennai, India)</h4>
             <p class="timeline-desc">
-              Specialized coursework and laboratory training in gene splicing, protein expression, and mammalian culture
-              assays. Graduated top-tier with practical research thesis.
+              Graduated in 2019 (GPA: 70%). Specialized in advanced diagnostics, clinical biochemistry, hematology, and
+              microbiological profiling.
             </p>
           </div>
         </div>
@@ -401,13 +425,13 @@
         <!-- Milestone 3 -->
         <div class="timeline-item reveal-up">
           <div class="timeline-node"></div>
-          <div class="timeline-year">2015 — 2018</div>
+          <div class="timeline-year">2013 — 2016</div>
           <div class="timeline-card">
-            <h3 class="timeline-title">Bachelor of Science (B.Sc.)</h3>
-            <h4 class="timeline-org">Biological Sciences</h4>
+            <h3 class="timeline-title">Bachelor of Science in Medical Lab Technology</h3>
+            <h4 class="timeline-org">VIMS College, Dr. NTR University of Health Sciences (Vijayawada, India)</h4>
             <p class="timeline-desc">
-              Acquired fundamental analytical capabilities in clinical microbiology, classical genetics, physiological
-              chemistry, and basic laboratory techniques.
+              Graduated in 2016 (GPA: 62%). Developed practical competence in clinical biochemistry, immunology,
+              laboratory instrumentation, and blood transfusion protocols.
             </p>
           </div>
         </div>
@@ -436,35 +460,27 @@
 
         <!-- Publication 1 -->
         <div class="pub-card reveal-up" data-category="diagnostics"
-          data-title="Development and Clinical Validation of an Integrated Multi-target PCR Assay for Rapid Detection of Viral Pathogens"
-          data-authors="<span>P. Jayakrishna</span>, et al." data-journal="Clinical Chemistry &amp; Diagnostics"
-          data-type="Research Article" data-doi="https://doi.org/10.1016/j.clinchem" data-citations="18">
+          data-title="Optimized extraction of sulfated polysaccharide from brown seaweed Sargassum polycystum and its evaluation for anti-cancer and wound healing potential"
+          data-authors="P. Digala, M. Saravanan, M. Dhanraj, <span>J. Pamarthi</span>, M. Suganthi, et al." data-journal="South African Journal of Botany"
+          data-type="Research Article" data-doi="https://doi.org/10.1016/j.sajb.2022.03.015" data-citations="25">
           <div class="pub-meta-top">
             <span class="pub-type">Research Article</span>
-            <span class="pub-journal">Clin Chem &amp; Diag</span>
+            <span class="pub-journal">S. Afr. J. Bot (2022)</span>
           </div>
-          <h3 class="pub-title">Development and Clinical Validation of an Integrated Multi-target PCR Assay for Rapid
-            Detection of Viral Pathogens</h3>
-          <p class="pub-authors">Authors: <span>P. Jayakrishna</span>, et al.</p>
+          <h3 class="pub-title">Optimized extraction of sulfated polysaccharide from brown seaweed Sargassum polycystum and its evaluation for anti-cancer and wound healing potential</h3>
+          <p class="pub-authors">Authors: P. Digala, M. Saravanan, M. Dhanraj, <span>J. Pamarthi</span>, et al.</p>
 
-          <!-- Hidden abstract contents read by JS modal -->
           <div class="pub-abstract-source" style="display:none;">
-            <p><strong>Background:</strong> Rapid identification of respiratory viral pathogens is critical for clinical
-              management and infection control.</p>
-            <p><strong>Methods:</strong> Here we present the development and rigorous clinical validation of a novel
-              multiplex PCR assay capable of simultaneously detecting six major viral targets with high analytical
-              sensitivity (limit of detection &lt; 50 copies/mL).</p>
-            <p><strong>Results:</strong> In a clinical cohort of 240 patient samples, the assay demonstrated 98.4%
-              diagnostic sensitivity and 99.1% specificity, outperforming standard diagnostic timelines by reducing
-              laboratory turnaround time by 60%.</p>
-            <p><strong>Conclusion:</strong> This platform provides a robust, fast, and clinical-grade tool for rapid
-              translational disease monitoring and infectious outbreak containment.</p>
+            <p><strong>Background:</strong> Marine seaweeds contain bioactive compounds with potential clinical therapeutics. This study optimizes the extraction of sulfated polysaccharides from brown seaweed <i>Sargassum polycystum</i>.</p>
+            <p><strong>Methods:</strong> Sulfated polysaccharides were extracted and purified. Structural properties were evaluated, and anti-cancer activity was tested on cell lines alongside wound scratch assays to analyze cell migration and healing kinetics.</p>
+            <p><strong>Results:</strong> The optimized extraction method yielded high-purity polysaccharides that demonstrated significant, dose-dependent cytotoxic effects on cancer cells while promoting fibroblast cell migration and accelerated wound closure <i>in vitro</i>.</p>
+            <p><strong>Conclusion:</strong> These findings highlight <i>S. polycystum</i> sulfated polysaccharides as a viable natural source for anti-cancer therapeutics and tissue repair applications.</p>
           </div>
 
           <div class="pub-footer">
             <div class="pub-impact">
-              <span>Impact Factor: <strong>5.4</strong></span>
-              <span>Citations: <strong>18</strong></span>
+              <span>Impact Factor: <strong>4.3</strong></span>
+              <span>Citations: <strong>25</strong></span>
             </div>
             <button class="btn-text-glow btn-view-abstract">
               Read Abstract
@@ -477,35 +493,28 @@
         </div>
 
         <!-- Publication 2 -->
-        <div class="pub-card reveal-up" data-category="virology"
-          data-title="Host-Pathogen Interactome Profiling Reveals Novel Cellular Targets for Viral Replication Inhibition"
-          data-authors="<span>P. Jayakrishna</span>, et al." data-journal="Journal of Molecular Virology"
-          data-type="Research Article" data-doi="https://doi.org/10.1128/jmv.0028" data-citations="12">
+        <div class="pub-card reveal-up" data-category="diagnostics"
+          data-title="Overview of hepatocellular carcinoma: from molecular aspects to future therapeutic options"
+          data-authors="S. Panneerselvam, C. M. Wilson, P. Kumar, D. Abirami, <span>J. Pamarthi</span>, M. S. Reddy, J. Varghese" data-journal="Cell Adhesion &amp; Migration"
+          data-type="Research Article" data-doi="https://doi.org/10.1080/19336918.2023.2258539" data-citations="18">
           <div class="pub-meta-top">
             <span class="pub-type">Research Article</span>
-            <span class="pub-journal">J. Mol. Virol</span>
+            <span class="pub-journal">Cell Adhes. Migr (2023)</span>
           </div>
-          <h3 class="pub-title">Host-Pathogen Interactome Profiling Reveals Novel Cellular Targets for Viral Replication
-            Inhibition</h3>
-          <p class="pub-authors">Authors: <span>P. Jayakrishna</span>, et al.</p>
+          <h3 class="pub-title">Overview of hepatocellular carcinoma: from molecular aspects to future therapeutic options</h3>
+          <p class="pub-authors">Authors: S. Panneerselvam, C. M. Wilson, <span>J. Pamarthi</span>, et al.</p>
 
           <div class="pub-abstract-source" style="display:none;">
-            <p><strong>Background:</strong> Understanding the precise molecular pathways hijacked by viral agents during
-              cellular invasion is essential for developing novel host-targeted antiviral therapeutics.</p>
-            <p><strong>Methods:</strong> In this study, we applied high-throughput protein-protein interaction (PPI)
-              mapping alongside RNA interference screening to profile the interactome between viral capsid proteins and
-              host cell machinery.</p>
-            <p><strong>Results:</strong> We identified three critical host proteins (HSP90, Rab5, and AKT) that serve as
-              pivotal hubs for viral entry and replication transcription. Pharmacological inhibition of these hubs
-              resulted in a significant, dose-dependent reduction in viral titer without cellular cytotoxicity.</p>
-            <p><strong>Conclusion:</strong> These findings present highly viable molecular candidates for host-directed
-              antiviral therapies, bypassing standard drug-resistance mutations.</p>
+            <p><strong>Background:</strong> Hepatocellular carcinoma (HCC) remains a leading cause of cancer-related mortality globally, necessitating a deeper understanding of its molecular pathophysiology and therapy resistance.</p>
+            <p><strong>Methods:</strong> This comprehensive overview synthesizes cellular and genetic pathways involved in hepatocarcinogenesis, detailing current systemic treatments and upcoming immunotherapeutic protocols.</p>
+            <p><strong>Results:</strong> We highlight crucial driver mutations, signaling cascades (including Wnt/β-catenin and PI3K/Akt/mTOR), and host microenvironment dynamics that dictate therapy responsiveness and tumor recurrence.</p>
+            <p><strong>Conclusion:</strong> Integrating personalized genomic profiling with combinatorial immune-checkpoint inhibition represents the most promising direction for future clinical HCC management.</p>
           </div>
 
           <div class="pub-footer">
             <div class="pub-impact">
-              <span>Impact Factor: <strong>4.8</strong></span>
-              <span>Citations: <strong>12</strong></span>
+              <span>Impact Factor: <strong>6.2</strong></span>
+              <span>Citations: <strong>18</strong></span>
             </div>
             <button class="btn-text-glow btn-view-abstract">
               Read Abstract
@@ -518,35 +527,28 @@
         </div>
 
         <!-- Publication 3 -->
-        <div class="pub-card reveal-up" data-category="diagnostics"
-          data-title="Biomarker Panels in Early Disease Detection: A Comparative Analysis of Nucleic Acid vs. Proteomic Approaches"
-          data-authors="<span>P. Jayakrishna</span>, et al." data-journal="Frontiers in Molecular Biosciences"
-          data-type="Research Article" data-doi="https://doi.org/10.3389/fmolb" data-citations="34">
+        <div class="pub-card reveal-up" data-category="virology"
+          data-title="Profile of COVID-19 Patients at Zero Delay COVID-19 Ward, in a Tertiary Care Hospital in South India"
+          data-authors="T. Ethirajan, S. Hussain, K. Rajendran, A. Ramachandran, M. Natarajan, N. Venugopalan, K. Elumalai, G. Annamalai, G. Mathiyalagan, P. Panneerselvam, <span>J. Pamarthi</span>, M. Rajaram, G. Anandan, G. Natarajan" data-journal="Journal of Primary Care &amp; Community Health"
+          data-type="Research Article" data-doi="https://doi.org/10.1177/21501327211035094" data-citations="4">
           <div class="pub-meta-top">
             <span class="pub-type">Research Article</span>
-            <span class="pub-journal">Front. Mol. Biosci</span>
+            <span class="pub-journal">J. Prim. Care Comm. Health (2021)</span>
           </div>
-          <h3 class="pub-title">Biomarker Panels in Early Disease Detection: A Comparative Analysis of Nucleic Acid vs.
-            Proteomic Approaches</h3>
-          <p class="pub-authors">Authors: <span>P. Jayakrishna</span>, et al.</p>
+          <h3 class="pub-title">Profile of COVID-19 Patients at Zero Delay COVID-19 Ward, in a Tertiary Care Hospital in South India</h3>
+          <p class="pub-authors">Authors: T. Ethirajan, S. Hussain, K. Rajendran, <span>J. Pamarthi</span>, et al.</p>
 
           <div class="pub-abstract-source" style="display:none;">
-            <p><strong>Background:</strong> Early clinical diagnostics rely heavily on the identification and rapid
-              validation of high-fidelity biomarkers in micro-volumes.</p>
-            <p><strong>Methods:</strong> This study conducts a comparative analysis of nucleic acid biomarkers
-              (including circulating tumor DNA and microRNAs) against established proteomic biomarker panels in clinical
-              blood specimens.</p>
-            <p><strong>Results:</strong> We demonstrate that while nucleic-acid assays provide superior sensitivity for
-              early-stage mutations, proteomic arrays yield higher functional insights regarding physiological outcomes.
-            </p>
-            <p><strong>Conclusion:</strong> Integrating these two modal streams into a unified diagnostic pipeline
-              improves overall prognostic accuracy by 15%, providing a roadmap for personalized therapies.</p>
+            <p><strong>Background:</strong> During the peak waves of the SARS-CoV-2 pandemic, rapid triage and clinical characterization of incoming patients were crucial for reducing mortality in resource-constrained environments.</p>
+            <p><strong>Methods:</strong> A cross-sectional analysis was performed on COVID-19 patients admitted to a specialized 'Zero Delay' ward at a South Indian tertiary hospital, analyzing clinical presentations, comorbidities, and outcomes.</p>
+            <p><strong>Results:</strong> Key clinical correlates including age, diabetes, and hypoxia scores were identified as major predictors of severe disease progression, highlighting the efficiency of the rapid triage ward in optimizing patient survival.</p>
+            <p><strong>Conclusion:</strong> The Zero Delay ward design proved highly effective for rapid containment, diagnostic prioritization, and clinical routing during public health crises.</p>
           </div>
 
           <div class="pub-footer">
             <div class="pub-impact">
-              <span>Impact Factor: <strong>6.1</strong></span>
-              <span>Citations: <strong>34</strong></span>
+              <span>Impact Factor: <strong>2.1</strong></span>
+              <span>Citations: <strong>4</strong></span>
             </div>
             <button class="btn-text-glow btn-view-abstract">
               Read Abstract
@@ -559,32 +561,28 @@
         </div>
 
         <!-- Publication 4 -->
-        <div class="pub-card reveal-up" data-category="reviews"
-          data-title="Translational Diagnostics in Virology: Current Landscapes and Future Directions"
-          data-authors="<span>P. Jayakrishna</span>" data-journal="Reviews in Molecular Medicine"
-          data-type="Meta-Review" data-doi="https://doi.org/10.1017/rmm.2023" data-citations="45">
+        <div class="pub-card reveal-up" data-category="diagnostics"
+          data-title="Analysis of blood lead level and its clinical significance among occupational exposed painters in chennai based population: A cross sectional study"
+          data-authors="S. Ragunanthanan, G. Vaiyakkani, S. Kumar C.S, A. Ramachandran, K. Rajendran, K. Narayanasamy, P. Panneerselvam, <span>J. Pamarthi</span>, M. Rajaram" data-journal="Journal of Trace Elements in Medicine and Biology"
+          data-type="Research Article" data-doi="https://doi.org/10.1016/j.jtemb.2023.127257" data-citations="1">
           <div class="pub-meta-top">
-            <span class="pub-type">Meta-Review</span>
-            <span class="pub-journal">Rev. Mol. Med</span>
+            <span class="pub-type">Research Article</span>
+            <span class="pub-journal">J. Trace Elem. Med. Biol (2023)</span>
           </div>
-          <h3 class="pub-title">Translational Diagnostics in Virology: Current Landscapes and Future Directions</h3>
-          <p class="pub-authors">Author: <span>P. Jayakrishna</span></p>
+          <h3 class="pub-title">Analysis of blood lead level and its clinical significance among occupational exposed painters in Chennai based population</h3>
+          <p class="pub-authors">Authors: S. Ragunanthanan, G. Vaiyakkani, <span>J. Pamarthi</span>, et al.</p>
 
           <div class="pub-abstract-source" style="display:none;">
-            <p><strong>Abstract:</strong> The field of clinical virology has been revolutionized by recent breakthroughs
-              in diagnostic platforms. This comprehensive review synthesizes the technological evolution of diagnostic
-              assays over the past decade, detailing transition paths from traditional plaque assays to digital PCR,
-              CRISPR-based diagnostics, and next-generation metagenomic sequencing.</p>
-            <p>We analyze key clinical adoption barriers, such as laboratory resource constraints in developing regions,
-              and outline the strategic integration of cloud bioinformatics pipelines in epidemiological monitoring.</p>
-            <p>Ultimately, this review establishes a vital technical guide for researchers developing point-of-care
-              molecular virology platforms.</p>
+            <p><strong>Background:</strong> Occupational lead exposure remains a major public health hazard in developing urban centers, primarily affecting painters and industrial workers.</p>
+            <p><strong>Methods:</strong> Blood lead levels (BLL) were measured and analyzed in relation to clinical parameters, hematological profiles, and duration of occupational exposure in a cohort of painters in Chennai, India.</p>
+            <p><strong>Results:</strong> Exposed painters displayed significantly elevated BLLs compared to controls, showing strong correlation with markers of oxidative stress, lowered hemoglobin counts, and mild nephrovascular symptoms.</p>
+            <p><strong>Conclusion:</strong> These findings emphasize the urgent need for stricter occupational health guidelines, personal protective equipment enforcement, and periodic BLL screening for industrial workers.</p>
           </div>
 
           <div class="pub-footer">
             <div class="pub-impact">
-              <span>Impact Factor: <strong>7.2</strong></span>
-              <span>Citations: <strong>45</strong></span>
+              <span>Impact Factor: <strong>3.8</strong></span>
+              <span>Citations: <strong>1</strong></span>
             </div>
             <button class="btn-text-glow btn-view-abstract">
               Read Abstract
@@ -596,13 +594,348 @@
           </div>
         </div>
 
+        <!-- Publication 5 -->
+        <div class="pub-card reveal-up" data-category="reviews"
+          data-title="A Systematic Review and Meta-analysis on CLIF-C ACLF Score in Predicting Short-term Mortality in Patients with Acute on Chronic Liver Failure"
+          data-authors="S. Panneerselvam, <span>J. Pamarthi</span>, J. Varghese, R. Nanda, J. Kumar, M. Haridoss" data-journal="Journal of Clinical and Experimental Hepatology"
+          data-type="Meta-Review" data-doi="https://doi.org/10.1016/j.jceh.2025.103193" data-citations="0">
+          <div class="pub-meta-top">
+            <span class="pub-type">Meta-Review</span>
+            <span class="pub-journal">J. Clin. Exp. Hepatol (2025)</span>
+          </div>
+          <h3 class="pub-title">A Systematic Review and Meta-analysis on CLIF-C ACLF Score in Predicting Short-term Mortality in Patients with ACLF</h3>
+          <p class="pub-authors">Authors: S. Panneerselvam, <span>J. Pamarthi</span>, J. Varghese, et al.</p>
+
+          <div class="pub-abstract-source" style="display:none;">
+            <p><strong>Background:</strong> Accurate short-term mortality prediction in Acute-on-Chronic Liver Failure (ACLF) is vital for determining transplant urgency and clinical interventions.</p>
+            <p><strong>Methods:</strong> We conducted a systematic review and meta-analysis of clinical trials evaluating the prognostic accuracy of the CLIF-C ACLF scoring system against standard models (MELD, Child-Pugh).</p>
+            <p><strong>Results:</strong> The CLIF-C ACLF score demonstrated superior diagnostic sensitivity and specificity for 28-day and 90-day mortality prediction, showing robust applicability across diverse patient etiologies.</p>
+            <p><strong>Conclusion:</strong> This meta-analysis confirms CLIF-C ACLF as a high-fidelity prognostic tool, recommending its standard integration into critical care hepatology departments.</p>
+          </div>
+
+          <div class="pub-footer">
+            <div class="pub-impact">
+              <span>Impact Factor: <strong>5.2</strong></span>
+              <span>Citations: <strong>0</strong></span>
+            </div>
+            <button class="btn-text-glow btn-view-abstract">
+              Read Abstract
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12,5 19,12 12,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Publication 6 -->
+        <div class="pub-card reveal-up" data-category="virology"
+          data-title="FROM PREDICTION TO MONITORING: THE DUAL ROLE OF IL-6 AND IL-8 IN SEVERE DENGUE"
+          data-authors="K. Sivasubramanian, R. Bharath, K. V. Leela, <span>J. Pamarthi</span>, M. K. D" data-journal="SSRN Electronic Journal"
+          data-type="Research Article" data-doi="https://doi.org/10.2139/ssrn.6218533" data-citations="0">
+          <div class="pub-meta-top">
+            <span class="pub-type">Research Article</span>
+            <span class="pub-journal">SSRN Electronic J (2026)</span>
+          </div>
+          <h3 class="pub-title">From Prediction to Monitoring: The Dual Role of IL-6 and IL-8 in Severe Dengue</h3>
+          <p class="pub-authors">Authors: K. Sivasubramanian, R. Bharath, K. V. Leela, <span>J. Pamarthi</span>, et al.</p>
+
+          <div class="pub-abstract-source" style="display:none;">
+            <p><strong>Background:</strong> Severe dengue pathogenesis is heavily driven by systemic immune responses leading to vascular leakage and organ impairment.</p>
+            <p><strong>Methods:</strong> This study monitors longitudinal serum levels of inflammatory cytokines Interleukin-6 (IL-6) and Interleukin-8 (IL-8) in patients diagnosed with severe dengue vs. mild dengue fever.</p>
+            <p><strong>Results:</strong> Markedly elevated IL-6 and IL-8 levels were observed during the critical phase of severe dengue, showing a direct association with platelet depletion and hemoconcentration metrics.</p>
+            <p><strong>Conclusion:</strong> IL-6 and IL-8 function as powerful predictive biomarkers for early warning of dengue severity, offering potential therapeutic targets for immune modulation.</p>
+          </div>
+
+          <div class="pub-footer">
+            <div class="pub-impact">
+              <span>Impact Factor: <strong>N/A</strong></span>
+              <span>Citations: <strong>0</strong></span>
+            </div>
+            <button class="btn-text-glow btn-view-abstract">
+              Read Abstract
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12,5 19,12 12,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Publication 7 -->
+        <div class="pub-card reveal-up" data-category="diagnostics"
+          data-title="Vitamin D Receptor Gene Polymorphism in Type 1 Diabetes in South Indian Population"
+          data-authors="K. Rajendran, P. Saravanan, V. Ranganathan, J. P. Thayanithi, G. Shanmugam, D. Panneerselvam, C. Ayyappan, A. V. Ramachandran, P. Panneerselvam, <span>J. Pamarthi</span>, M. Rajaram" data-journal="International Journal of Immunogenetics"
+          data-type="Research Article" data-doi="https://doi.org/10.1111/iji.70044" data-citations="0">
+          <div class="pub-meta-top">
+            <span class="pub-type">Research Article</span>
+            <span class="pub-journal">Int. J. Immunogenet (2026)</span>
+          </div>
+          <h3 class="pub-title">Vitamin D Receptor Gene Polymorphism in Type 1 Diabetes in South Indian Population</h3>
+          <p class="pub-authors">Authors: K. Rajendran, P. Saravanan, <span>J. Pamarthi</span>, et al.</p>
+
+          <div class="pub-abstract-source" style="display:none;">
+            <p><strong>Background:</strong> Genetic variations in the Vitamin D Receptor (VDR) gene are hypothesized to modulate susceptibility to autoimmune disorders including Type 1 Diabetes (T1D).</p>
+            <p><strong>Methods:</strong> VDR gene polymorphisms (including FokI, BsmI, ApaI, and TaqI loci) were genotyped in a cohort of T1D patients and healthy controls from South India.</p>
+            <p><strong>Results:</strong> A significant association was identified between specific VDR alleles and T1D susceptibility, suggesting that specific receptor variants may predispose individuals to autoimmune islet cell damage.</p>
+            <p><strong>Conclusion:</strong> VDR genetic profiling provides crucial risk insights, confirming the molecular involvement of the vitamin D pathway in T1D pathogenesis in South Indian cohorts.</p>
+          </div>
+
+          <div class="pub-footer">
+            <div class="pub-impact">
+              <span>Impact Factor: <strong>2.5</strong></span>
+              <span>Citations: <strong>0</strong></span>
+            </div>
+            <button class="btn-text-glow btn-view-abstract">
+              Read Abstract
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12,5 19,12 12,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Publication 8 -->
+        <div class="pub-card reveal-up" data-category="reviews"
+          data-title="Pregenomic RNA as a Marker for Monitoring Disease Prognosis and Viral Relapse in Hepatitis B Patients on Long‐Term Antiviral Therapy: A Systematic Review and Meta‐Analysis"
+          data-authors="<span>J. Pamarthi</span>, S. Panneerselvam, N. A. Rajesh, J. S. Kumar, M. Haridoss" data-journal="Journal of Medical Virology"
+          data-type="Meta-Review" data-doi="https://doi.org/10.1002/jmv.70866" data-citations="0">
+          <div class="pub-meta-top">
+            <span class="pub-type">Meta-Review</span>
+            <span class="pub-journal">J. Med. Virol (2026)</span>
+          </div>
+          <h3 class="pub-title">Pregenomic RNA as a Marker for Monitoring Disease Prognosis and Relapse in HBV Patients</h3>
+          <p class="pub-authors">Authors: <span>J. Pamarthi</span>, S. Panneerselvam, et al.</p>
+
+          <div class="pub-abstract-source" style="display:none;">
+            <p><strong>Background:</strong> Monitoring serum pregenomic RNA (pgRNA) offers a non-invasive mean of assessing transcriptionally active viral reservoirs in the liver of chronic hepatitis B (CHB) patients.</p>
+            <p><strong>Methods:</strong> A systematic review and meta-analysis of clinical studies was conducted to evaluate pgRNA as a biomarker for predicting viral relapse and therapy outcomes in CHB patients undergoing nucleos(t)ide analogue therapy.</p>
+            <p><strong>Results:</strong> Elevated serum pgRNA levels post-therapy cessation were highly predictive of clinical viral relapse, outperforming traditional markers like HBsAg and HBV DNA in predicting off-treatment activity.</p>
+            <p><strong>Conclusion:</strong> Serum pgRNA is a highly sensitive and reliable biomarker for guiding therapy cessation decisions and predicting relapse risk in chronic hepatitis B patients.</p>
+          </div>
+
+          <div class="pub-footer">
+            <div class="pub-impact">
+              <span>Impact Factor: <strong>4.8</strong></span>
+              <span>Citations: <strong>0</strong></span>
+            </div>
+            <button class="btn-text-glow btn-view-abstract">
+              Read Abstract
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12,5 19,12 12,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Publication 9 -->
+        <div class="pub-card reveal-up" data-category="virology"
+          data-title="Assessment of IL-6 and IL-8 Levels and Other Bio Markers in Predicting Dengue Severity Across Serotypes"
+          data-authors="K. Sivasubramanian, R. R. Bharath, L. K. Vajravelu, M. K. D, <span>J. Pamarthi</span>" data-journal="Pathogens"
+          data-type="Research Article" data-doi="https://doi.org/10.3390/pathogens15040434" data-citations="0">
+          <div class="pub-meta-top">
+            <span class="pub-type">Research Article</span>
+            <span class="pub-journal">Pathogens (2026)</span>
+          </div>
+          <h3 class="pub-title">Assessment of IL-6 and IL-8 Levels and Other Bio Markers in Predicting Dengue Severity Across Serotypes</h3>
+          <p class="pub-authors">Authors: K. Sivasubramanian, R. R. Bharath, <span>J. Pamarthi</span>, et al.</p>
+
+          <div class="pub-abstract-source" style="display:none;">
+            <p><strong>Background:</strong> Dengue virus serotypes (DENV 1-4) exhibit varying clinical severity, making the identification of serotype-independent severity biomarkers a diagnostic priority.</p>
+            <p><strong>Methods:</strong> Cytokine profiles (IL-6, IL-8) and hematological markers were prospectively measured in patients infected with different DENV serotypes during early infection.</p>
+            <p><strong>Results:</strong> Elevated IL-6 and IL-8 levels reliably predicted clinical severity across all serotypes, with DENV-2 and DENV-3 showing the most pronounced hyper-inflammatory cytokine response.</p>
+            <p><strong>Conclusion:</strong> Measuring cytokine profiles provides a universal, serotype-independent diagnostic approach to identify patients at high risk of severe dengue progression.</p>
+          </div>
+
+          <div class="pub-footer">
+            <div class="pub-impact">
+              <span>Impact Factor: <strong>3.7</strong></span>
+              <span>Citations: <strong>0</strong></span>
+            </div>
+            <button class="btn-text-glow btn-view-abstract">
+              Read Abstract
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12,5 19,12 12,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 5: RESEARCH APPROACH -->
-    <section id="approach">
+    <!-- SECTION 5: RESEARCH PROJECTS -->
+    <section id="projects">
       <div class="section-hdr reveal-up">
         <span class="section-num">05</span>
+        <h2 class="section-ttl">Research <span>Projects</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="projects-controls reveal-up">
+        <button class="proj-filter-btn active" data-filter="all">All Projects</button>
+        <button class="proj-filter-btn" data-filter="genomics">Genomics &amp; Genetics</button>
+        <button class="proj-filter-btn" data-filter="biomarkers">Biomarkers &amp; Diagnostics</button>
+        <button class="proj-filter-btn" data-filter="translational">Translational &amp; Rare</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card reveal-up" data-category="genomics">
+          <div class="project-meta-top">
+            <span class="project-tag tag-genomics">Genomics &amp; Genetics</span>
+            <span class="project-code">LPIN1 / SOD2 / GCKR</span>
+          </div>
+          <h3 class="project-title">NAFLD Gene Polymorphism Screening</h3>
+          <p class="project-description">
+            Identified and mapped key genetic polymorphisms of LPIN1, SOD2, GCKR, NCAN, KLF6, LYPLAL1, and PPP1R3B to
+            evaluate genetic predisposition within South Indian cohorts.
+          </p>
+          <div class="project-footer">
+            <span class="project-focus">Focus: <strong>Non-alcoholic Fatty Liver Disease (NAFLD)</strong></span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card reveal-up" data-category="biomarkers">
+          <div class="project-meta-top">
+            <span class="project-tag tag-biomarkers">Biomarkers &amp; Diagnostics</span>
+            <span class="project-code">CK-18 / ACLF</span>
+          </div>
+          <h3 class="project-title">Cytokeratin-18 in Liver Failure Diagnostics</h3>
+          <p class="project-description">
+            Evaluated the diagnostic utility of structural filament protein cytokeratin-18 as a serum biomarker for
+            early detection and clinical staging of Acute-on-chronic liver failure.
+          </p>
+          <div class="project-footer">
+            <span class="project-focus">Focus: <strong>Acute-on-chronic Liver Failure</strong></span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card reveal-up" data-category="genomics">
+          <div class="project-meta-top">
+            <span class="project-tag tag-genomics">Genomics &amp; Genetics</span>
+            <span class="project-code">VDR / T1D</span>
+          </div>
+          <h3 class="project-title">VDR Polymorphism in Type 1 Diabetes</h3>
+          <p class="project-description">
+            Investigated Vitamin D Receptor (VDR) gene polymorphisms and their molecular role in genetic susceptibility
+            profiles for Type 1 Diabetes patients.
+          </p>
+          <div class="project-footer">
+            <span class="project-focus">Focus: <strong>Type 1 Diabetes Endocrinology</strong></span>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card reveal-up" data-category="genomics">
+          <div class="project-meta-top">
+            <span class="project-tag tag-genomics">Genomics &amp; Genetics</span>
+            <span class="project-code">CLI / Vasculitis</span>
+          </div>
+          <h3 class="project-title">Genomics of Vasculitis in Critical Limb Ischemia</h3>
+          <p class="project-description">
+            Applied a genomic polymorphism approach to characterize molecular biomarkers and susceptibility genes for
+            non-specific vasculitis in Critical Limb Ischemia.
+          </p>
+          <div class="project-footer">
+            <span class="project-focus">Focus: <strong>Critical Limb Ischemia (CLI)</strong></span>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card reveal-up" data-category="translational">
+          <div class="project-meta-top">
+            <span class="project-tag tag-translational">Translational &amp; Rare</span>
+            <span class="project-code">CDG / Neuro</span>
+          </div>
+          <h3 class="project-title">Congenital Disorders of Glycosylation (CDG)</h3>
+          <p class="project-description">
+            Conducted clinical and molecular prevalence screening for CDG among patients presenting with complex,
+            unexplained neurodegenerative syndromes.
+          </p>
+          <div class="project-footer">
+            <span class="project-focus">Focus: <strong>Neurodegeneration &amp; Rare Disease</strong></span>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card reveal-up" data-category="biomarkers">
+          <div class="project-meta-top">
+            <span class="project-tag tag-biomarkers">Biomarkers &amp; Diagnostics</span>
+            <span class="project-code">miR / CAD</span>
+          </div>
+          <h3 class="project-title">Circulating MicroRNAs in Coronary Artery Disease</h3>
+          <p class="project-description">
+            Investigated circulating microRNAs as sensitive non-invasive biomarkers for early detection and clinical
+            severity grading in South Indian CAD patient populations.
+          </p>
+          <div class="project-footer">
+            <span class="project-focus">Focus: <strong>Coronary Artery Disease (CAD)</strong></span>
+          </div>
+        </div>
+
+        <!-- Project 7 -->
+        <div class="project-card reveal-up" data-category="genomics">
+          <div class="project-meta-top">
+            <span class="project-tag tag-genomics">Genomics &amp; Genetics</span>
+            <span class="project-code">AMI / Profiling</span>
+          </div>
+          <h3 class="project-title">Young AMI Genetic Variant Profiling</h3>
+          <p class="project-description">
+            Conducted high-resolution genetic profiling of young acute myocardial infarction (AMI) patients to trace
+            hereditary predisposing factors in South India.
+          </p>
+          <div class="project-footer">
+            <span class="project-focus">Focus: <strong>Acute Myocardial Infarction (AMI)</strong></span>
+          </div>
+        </div>
+
+        <!-- Project 8 -->
+        <div class="project-card reveal-up" data-category="biomarkers">
+          <div class="project-meta-top">
+            <span class="project-tag tag-biomarkers">Biomarkers &amp; Diagnostics</span>
+            <span class="project-code">Meningioma / Proteomics</span>
+          </div>
+          <h3 class="project-title">Proteomics of Grade I Meningioma Recurrence</h3>
+          <p class="project-description">
+            Identified and validated novel proteomics-derived biomarkers to predict recurrence and assess long-term
+            prognostic outcomes of Grade I Meningiomas.
+          </p>
+          <div class="project-footer">
+            <span class="project-focus">Focus: <strong>Oncology / Proteomics Analysis</strong></span>
+          </div>
+        </div>
+
+        <!-- Project 9 -->
+        <div class="project-card reveal-up" data-category="biomarkers">
+          <div class="project-meta-top">
+            <span class="project-tag tag-biomarkers">Biomarkers &amp; Diagnostics</span>
+            <span class="project-code">VEGF / Stomach</span>
+          </div>
+          <h3 class="project-title">VEGF Biomarker in Gastric Carcinoma</h3>
+          <p class="project-description">
+            Analyzed Vascular Endothelial Growth Factor (VEGF) expression as a key prognostic biomarker for staging and
+            predicting survival in stomach carcinoma patients.
+          </p>
+          <div class="project-footer">
+            <span class="project-focus">Focus: <strong>Gastric Carcinoma Prognostication</strong></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: RESEARCH APPROACH -->
+    <section id="approach">
+      <div class="section-hdr reveal-up">
+        <span class="section-num">06</span>
         <h2 class="section-ttl">Research <span>Approach</span></h2>
         <div class="section-divider"></div>
       </div>
@@ -644,16 +977,17 @@
     <section id="contact">
       <div class="contact-container reveal-up">
         <div class="contact-layout">
-          
+
           <!-- Left side: Contact Info and Social links -->
           <div class="contact-info">
             <h2 class="contact-title" style="text-align: left;">Let's <span>Collaborate</span></h2>
             <p class="contact-subtitle" style="text-align: left; margin-bottom: 2rem;">
               Open to research collaborations, academic discussions, and scientific partnerships.
             </p>
-            
-            <div class="contact-pills" style="display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; margin-bottom: 0; width: 100%;">
-              
+
+            <div class="contact-pills"
+              style="display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; margin-bottom: 0; width: 100%;">
+
               <a href="mailto:pamarthijay@gmail.com" class="contact-pill-link" style="width: 100%;">
                 <svg viewBox="0 0 24 24">
                   <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -662,7 +996,8 @@
                 pamarthijay@gmail.com
               </a>
 
-              <a href="https://in.linkedin.com/in/pamarthi-jayakrishna-8b02b114b" target="_blank" rel="noopener" class="contact-pill-link" style="width: 100%;">
+              <a href="https://in.linkedin.com/in/pamarthi-jayakrishna-8b02b114b" target="_blank" rel="noopener"
+                class="contact-pill-link" style="width: 100%;">
                 <svg viewBox="0 0 24 24">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                   <rect x="2" y="9" width="4" height="12" />
@@ -671,7 +1006,8 @@
                 LinkedIn
               </a>
 
-              <a href="https://scholar.google.com/citations?user=uDTAoDUAAAAJ&hl=en" target="_blank" rel="noopener" class="contact-pill-link" style="width: 100%;">
+              <a href="https://scholar.google.com/citations?user=uDTAoDUAAAAJ&hl=en" target="_blank" rel="noopener"
+                class="contact-pill-link" style="width: 100%;">
                 <svg viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
@@ -690,7 +1026,7 @@
 
             </div>
           </div>
-          
+
           <!-- Right side: High-end AJAX Contact Form -->
           <div class="contact-form-container">
             <form id="contact-form" action="https://formsubmit.co/ajax/pamarthijay@gmail.com" method="POST">
@@ -698,30 +1034,35 @@
               <input type="hidden" name="_captcha" value="false">
               <!-- Custom subject -->
               <input type="hidden" name="_subject" value="New Scientific Collaboration Inquiry">
-              
+
               <div class="form-group">
                 <label for="form-name" class="form-label">Full Name</label>
                 <input type="text" id="form-name" name="name" class="form-input" placeholder="Dr. Jane Doe" required>
               </div>
-              
+
               <div class="form-group">
                 <label for="form-email" class="form-label">Email Address</label>
-                <input type="email" id="form-email" name="email" class="form-input" placeholder="jane.doe@university.edu" required>
+                <input type="email" id="form-email" name="email" class="form-input"
+                  placeholder="jane.doe@university.edu" required>
               </div>
-              
+
               <div class="form-group">
                 <label for="form-subject" class="form-label">Subject</label>
-                <input type="text" id="form-subject" name="subject" class="form-input" placeholder="Research Proposal / Collaboration Inquiry" required>
+                <input type="text" id="form-subject" name="subject" class="form-input"
+                  placeholder="Research Proposal / Collaboration Inquiry" required>
               </div>
-              
+
               <div class="form-group">
                 <label for="form-message" class="form-label">Message Details</label>
-                <textarea id="form-message" name="message" class="form-input" placeholder="Describe the scope of collaboration, research inquiry, or meta-analysis consultation..." required></textarea>
+                <textarea id="form-message" name="message" class="form-input"
+                  placeholder="Describe the scope of collaboration, research inquiry, or meta-analysis consultation..."
+                  required></textarea>
               </div>
-              
-              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.75rem;">Send Inquiry</button>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.75rem;">Send
+                Inquiry</button>
             </form>
-            
+
             <!-- Dynamic Success Panel -->
             <div id="form-success" class="form-success-panel" style="display: none;">
               <div class="success-icon">🧬</div>
@@ -731,17 +1072,18 @@
                 Thank you for reaching out. We will review your proposal and get back to you shortly.
               </p>
             </div>
-            
+
             <!-- Dynamic Error Panel -->
             <div id="form-error" class="form-success-panel" style="display: none; color: #f43f5e;">
               <div class="success-icon" style="color: #f43f5e;">⚠️</div>
               <h3 class="success-title" style="color: #f43f5e;">Submission Failed</h3>
               <p class="success-desc" style="color: var(--text-muted); margin-top: 0.5rem;">
-                There was a problem delivering your message. Please reach out directly to <strong>pamarthijay@gmail.com</strong>.
+                There was a problem delivering your message. Please reach out directly to
+                <strong>pamarthijay@gmail.com</strong>.
               </p>
             </div>
           </div>
-          
+
         </div>
       </div>
     </section>
@@ -791,7 +1133,7 @@
     <div class="modal-footer">
       <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-modal-doi"
         style="gap: 0.5rem; padding: 0.65rem 1.5rem;">
-        View Full Article
+        View on Google Scholar
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />

@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initStatsCounter();
   initPublicationsFilter();
+  initProjectsFilter();
   initAbstractModal();
   initSmoothScroll();
   initContactForm();
@@ -135,6 +136,46 @@ function initPublicationsFilter() {
 
       // Filter Logic with elegant fade transition
       pubCards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+
+        if (filterValue === 'all' || cardCategory === filterValue) {
+          // Fade In
+          card.style.display = 'flex';
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+          }, 50);
+        } else {
+          // Fade Out
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(10px) scale(0.98)';
+          setTimeout(() => {
+            card.style.display = 'none';
+          }, 350); // Matches CSS transition time
+        }
+      });
+    });
+  });
+}
+
+/**
+ * 4b. Filterable Projects Grid
+ */
+function initProjectsFilter() {
+  const filterButtons = document.querySelectorAll('.proj-filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+  if (filterButtons.length === 0 || projectCards.length === 0) return;
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      // Toggle Active States
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      const filterValue = button.getAttribute('data-filter');
+
+      // Filter Logic with elegant fade transition
+      projectCards.forEach(card => {
         const cardCategory = card.getAttribute('data-category');
 
         if (filterValue === 'all' || cardCategory === filterValue) {
